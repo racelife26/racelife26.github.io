@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Чип-тюнинг в Ессентуках — прошивка ЭБУ всех марок | RACELIFE 26</title>
+<meta name="description" content="Чип-тюнинг и прошивка ЭБУ в Ессентуках: все марки, китайские авто — официальный представитель Азия Форс. Замеры до и после при вас, 21 день теста. +7 962 022 89 62">
+<style>
+  :root{
+    --bg:#0b0d0f; --bg2:#111418; --card:#15191e; --line:#22272e;
+    --text:#e9ecef; --muted:#9aa3ad; --red:#e30613; --red2:#ff2333;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--red)}
+  h1{font-size:clamp(34px,6vw,62px);line-height:1.08;font-weight:800;letter-spacing:-.02em}
+  h2{font-size:clamp(26px,4vw,42px);line-height:1.15;font-weight:800;letter-spacing:-.015em}
+  h3{font-size:20px;font-weight:700}
+  .red{color:var(--red2)}
+  .sub{color:var(--muted);font-size:clamp(16px,2vw,19px);max-width:620px}
+
+  /* ===== header ===== */
+  header{position:sticky;top:0;z-index:50;background:rgba(11,13,15,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .hrow{display:flex;align-items:center;justify-content:space-between;height:66px;gap:14px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:18px;letter-spacing:.04em}
+  .brand .mark{width:34px;height:34px;background:var(--red);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;color:#fff;letter-spacing:0}
+  .hbtns{display:flex;gap:10px;align-items:center}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 26px;border-radius:10px;font-weight:700;font-size:15.5px;cursor:pointer;border:1px solid transparent;transition:.2s;white-space:nowrap}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:hover{background:var(--red2)}
+  .btn-ghost{border-color:#333a42;color:var(--text)}
+  .btn-ghost:hover{border-color:var(--red);color:#fff}
+  .btn svg{flex:0 0 auto}
+
+  /* ===== hero ===== */
+  .hero{position:relative;overflow:hidden;padding:74px 0 66px}
+  .hero::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(700px 340px at 85% -10%, rgba(227,6,19,.16), transparent 65%),
+    radial-gradient(900px 500px at -10% 110%, rgba(227,6,19,.07), transparent 60%);}
+  .hero .wrap{position:relative}
+  .hero h1{margin:20px 0 18px;max-width:860px}
+  .badges{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 34px}
+  .badge{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;background:var(--card);border:1px solid var(--line);border-radius:999px;font-size:13.5px;color:#c6cdd5;font-weight:600}
+  .badge b{color:#fff;font-weight:700}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-banner{margin-top:52px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .hero-banner img{width:100%}
+
+  /* ===== sections ===== */
+  section{padding:84px 0}
+  .sec-head{margin-bottom:44px;max-width:720px}
+  .sec-head h2{margin:16px 0 14px}
+
+  /* до/после */
+  .beforeafter{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .ba-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px}
+  .ba-card h3{margin-bottom:18px;display:flex;align-items:center;gap:10px}
+  .ba-card ul{list-style:none}
+  .ba-card li{padding:11px 0;border-bottom:1px solid var(--line);color:#c6cdd5;display:flex;gap:11px;align-items:flex-start}
+  .ba-card li:last-child{border-bottom:0}
+  .ba-card .ic{flex:0 0 auto;margin-top:3px}
+  .ba-after{border-color:rgba(227,6,19,.45);background:linear-gradient(180deg,rgba(227,6,19,.10),var(--card) 55%)}
+
+  /* услуги */
+  .srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .srv{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px;transition:.25s}
+  .srv:hover{transform:translateY(-4px);border-color:#333a42}
+  .srv .price{font-size:15px;font-weight:800;color:var(--red2)}
+  .srv p{color:var(--muted);font-size:14.5px;flex:1}
+  .srv .tag{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#6b747e;font-weight:700}
+
+  /* шаги */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:step}
+  .step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+  .step .num{width:42px;height:42px;border-radius:11px;background:var(--red);color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+  .step h3{font-size:17px;margin-bottom:8px}
+  .step p{color:var(--muted);font-size:14px}
+
+  /* доверие */
+  .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .tr{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;text-align:left}
+  .tr .big{font-size:34px;font-weight:800;letter-spacing:-.02em}
+  .tr .big span{color:var(--red2)}
+  .tr p{color:var(--muted);font-size:14px;margin-top:6px}
+
+  /* марки */
+  .brands{display:flex;flex-wrap:wrap;gap:10px}
+  .bchip{padding:11px 18px;border:1px solid var(--line);border-radius:10px;font-weight:700;font-size:15px;color:#d5dae0;background:var(--card);display:inline-flex;align-items:center;gap:8px}
+  .bchip.main{border-color:rgba(227,6,19,.5);color:#fff}
+  .brands-note{color:var(--muted);margin-top:18px;font-size:14.5px}
+
+  /* фото */
+  .photo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .ph{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3;background:linear-gradient(135deg,#171b20,#101317)}
+  .ph img{width:100%;height:100%;object-fit:cover}
+  .ph .ph-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#525b65;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+  .ph .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.75));font-size:13px;font-weight:700;color:#e9ecef}
+
+  /* faq */
+  .faq{max-width:820px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+  summary{cursor:pointer;padding:20px 24px;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:24px;color:var(--red2);font-weight:400;transition:.2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{padding:0 24px 22px;color:var(--muted)}
+
+  /* final cta */
+  .final{background:linear-gradient(160deg,#16060a,#0b0d0f 60%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .final h2{max-width:640px}
+  .final .sub{margin:16px 0 30px}
+
+  /* contacts */
+  .contacts{display:grid;grid-template-columns:1.1fr 1fr;gap:22px}
+  .ccard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:34px}
+  .cline{display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);font-size:16.5px}
+  .cline:last-child{border-bottom:0}
+  .cline .ic{width:40px;height:40px;border-radius:10px;background:rgba(227,6,19,.12);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .cline small{display:block;color:var(--muted);font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+  .phone-big{font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.01em}
+  .phone-big:hover{color:var(--red2)}
+
+  footer{padding:36px 0 110px;color:#5a636d;font-size:13.5px}
+  .frow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  /* mobile sticky cta */
+  .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(11,13,15,.96);border-top:1px solid var(--line);backdrop-filter:blur(10px)}
+  .sticky-cta .btn{flex:1;padding:15px 10px}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+
+  @media(max-width:900px){
+    .srv-grid{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .trust{grid-template-columns:1fr 1fr}
+    .photo-grid{grid-template-columns:1fr 1fr}
+    .contacts{grid-template-columns:1fr}
+  }
+  @media(max-width:620px){
+    .hero{padding:48px 0 42px}
+    section{padding:58px 0}
+    .beforeafter{grid-template-columns:1fr}
+    .srv-grid{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .trust{grid-template-columns:1fr 1fr}
+    .hbtns .btn-ghost{display:none}
+    .sticky-cta{display:flex}
+    footer{padding-bottom:120px}
+  }
+
+  .mark-img{width:44px;height:44px;border-radius:12px;display:block}
+  .msngr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .m-pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 15px;border-radius:13px;border:1.6px solid rgba(227,6,19,.65);background:rgba(227,6,19,.08);color:#fff;text-decoration:none;font-size:13.5px;font-weight:600;letter-spacing:.02em;box-shadow:0 4px 16px rgba(227,6,19,.15)}
+  .m-pill:hover{background:#e30613;border-color:#e30613;color:#fff}
+  .m-pill .lbl{white-space:nowrap}
+  .msngr-hero{margin-top:22px}
+  .msngr-label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:11px}
+  .msngr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .msngr-grid .m-pill{height:54px;font-size:14px}
+  @media(max-width:680px){
+    .hbtns .msngr{display:none}
+    .msngr-grid{grid-template-columns:1fr 1fr}
+    .msngr-grid .m-pill{height:52px;font-size:14px}
+    footer .msngr{display:grid;grid-template-columns:1fr 1fr;width:100%}
+    footer .msngr .m-pill{height:52px;font-size:14px}
+  }
+  .calc-feel{margin-top:18px;padding:15px 17px;border-left:3px solid #e30613;background:rgba(227,6,19,.07);border-radius:12px;font-size:15px;line-height:1.6;color:#e8edf2}
+  .calc-feel b{color:#fff}
+  .rev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .rev-card{border:1px solid var(--line);border-radius:16px;padding:20px;background:rgba(255,255,255,.02)}
+  .rev-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .rev-av{width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:rgba(227,6,19,.15);border:1.5px solid rgba(227,6,19,.5);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:16px}
+  .rev-top b{display:block;font-size:15px;color:#fff}
+  .rev-top span{font-size:12.5px;color:var(--muted)}
+  .rev-src{margin-left:auto;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:4px 10px;border-radius:20px;white-space:nowrap}
+  .rev-stars-static{color:#ffb020;letter-spacing:2px;font-size:15px;margin-bottom:8px}
+  .rev-card p{color:#c6cdd5;font-size:14.5px;line-height:1.65;margin:0}
+  .rev-meta{font-size:12px;color:#5a636d;margin:-4px 0 10px}
+  .rev-form{margin-top:26px;border:1px solid rgba(227,6,19,.35);border-radius:18px;padding:26px;background:rgba(227,6,19,.04)}
+  .rev-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .rev-form label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block}
+  .rev-form input,.rev-form textarea{width:100%;margin-top:7px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;color:#fff;padding:13px 14px;font-size:15px;outline:none;font-family:inherit;box-sizing:border-box}
+  .rev-form input:focus,.rev-form textarea:focus{border-color:#e30613}
+  .rev-stars{margin:10px 0 14px;font-size:27px;letter-spacing:7px;color:#5a636d;display:flex;align-items:center}
+  .rev-stars span{cursor:pointer}
+  .rev-stars span.on{color:#ffb020}
+  .rev-stars em{font-size:12.5px;letter-spacing:normal;color:var(--muted);margin-left:12px;font-style:normal}
+  @media(max-width:680px){.rev-grid{grid-template-columns:1fr}.rev-row{grid-template-columns:1fr}.rev-form{padding:20px}}
+  .hook{font-size:clamp(17px,2.5vw,24px);font-weight:800;line-height:1.35;margin:0 0 18px;max-width:780px}
+  .hook b{color:var(--red2)}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="wrap hrow">
+    <div class="brand">
+      <img class="mark-img" src="img/logo_badge.png" alt="RACELIFE 26">
+      <div>RACELIFE <span class="red">26</span></div>
+    </div>
+    <div class="hbtns">
+      <div class="msngr"><a class="m-pill" href="https://wa.me/79620228962" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.6-1.2.1-.2 0-.4 0-.5l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.2.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span class="lbl">WhatsApp</span></a><a class="m-pill" href="https://max.ru/u/f9LHodD0cOJUTX9kfbLyzeJgJF4vIstS38FstnAh-hDN11HmgS1UjpX8Kkw" data-m="max" target="_blank" rel="noopener" title="MAX" aria-label="MAX"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 19V5h3.1l4.9 8 4.9-8H20v14h-3v-8.2L12.6 19h-1.3L7 10.8V19z"/></svg><span class="lbl">MAX</span></a><a class="m-pill" href="https://t.me/+79620228962" data-m="tg" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.2 12.7l-4.9-1.5c-1-.3-1.1-1 .2-1.5l19.2-7.4c.9-.3 1.7.2 1.2 2z"/></svg><span class="lbl">Telegram</span></a><a class="m-pill" href="https://www.instagram.com/race_life26" data-m="ig" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg><span class="lbl">Instagram</span></a></div>
+      <a class="btn btn-red" href="tel:+79620228962">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+        +7 962 022 89 62
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hook rv">Машина тупит на обгоне и думает на педали?<br><b>Чип-тюнинг в Ессентуках вернёт ей характер — за один день.</b></div>
+    <h1 class="rv">Машина должна ехать так,<br>как ты <span class="red">ожидаешь</span> от неё</h1>
+    <p class="sub rv">Чип-тюнинг и прошивка ЭБУ в Ессентуках. Все марки — от китайских авто (официальный представитель Азия Форс) до Toyota и коммерческого транспорта. Работаем при вас: замер до, прошивка, замер после.</p>
+    <div class="badges rv">
+      <div class="badge"><b>9 лет</b> опыта</div>
+      <div class="badge">Замеры <b>до и после</b> при вас</div>
+      <div class="badge"><b>21 день</b> теста прошивки</div>
+      <div class="badge">Тёплый бокс и <b>камера</b></div>
+      <div class="badge"><b>79 отзывов</b> · 5.0</div>
+    </div>
+    <div class="cta-row rv">
+      <a class="btn btn-red" href="tel:+79620228962">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+        Позвонить — назову цену сразу
+      </a>
+      <a class="btn btn-ghost" href="https://wa.me/79620228962" target="_blank" rel="noopener">Написать в WhatsApp</a>
+    </div>
+
+<div class="hero-banner rv">
+      <img src="img/hero_banner.jpg" alt="RACELIFE 26 — официальный представитель Asia Force, чип-тюнинг в Ессентуках" onerror="this.closest('.hero-banner').style.display='none'">
+    </div>
+  </div>
+</section>
+
+<!-- ===== ДО / ПОСЛЕ ===== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Что меняется</div>
+      <h2>Разница, которую чувствуешь<br>с первого выезда</h2>
+      <p class="sub">Заводская прошивка — это компромисс на все случаи жизни. Мы снимаем его и настраиваем машину под реальную езду.</p>
+    </div>
+    <div class="beforeafter">
+      <div class="ba-card rv">
+        <h3><span class="ic">—</span> Как сейчас</h3>
+        <ul>
+          <li><span class="ic">·</span> Вялый разгон с педали, задумчивость на обгоне</li>
+          <li><span class="ic">·</span> Провалы тяги, неровная работа</li>
+          <li><span class="ic">·</span> Чек по катализатору, аварийный режим</li>
+          <li><span class="ic">·</span> Ощущение, что мотор «не твой»</li>
+        </ul>
+      </div>
+      <div class="ba-card ba-after rv">
+        <h3><span class="ic red">✓</span> После прошивки</h3>
+        <ul>
+          <li><span class="ic red">✓</span> Живая тяга с низов, уверенный обгон</li>
+          <li><span class="ic red">✓</span> Ровная, предсказуемая работа мотора</li>
+          <li><span class="ic red">✓</span> Ошибки сняты, машина едет без «звоночков»</li>
+          <li><span class="ic red">✓</span> Замер разгона — при вас, до и после</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== УСЛУГИ ===== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Услуги и цены</div>
+      <h2>Что делаем</h2>
+      <p class="sub">Цена зависит от мотора и задачи — назову её сразу по телефону, без «приезжайте, посмотрим».</p>
+    </div>
+    <div class="srv-grid">
+      <div class="srv rv">
+        <div class="tag">Главное</div>
+        <h3>Чип-тюнинг, прошивка ЭБУ</h3>
+        <p>Stage 1 / 1+ / 2–3, бензин и дизель. Все марки. Замеры до и после при вас, работа 1–2 часа в вашем присутствии.</p>
+        <div class="price">от 12 000 ₽</div>
+      </div>
+      <div class="srv rv">
+        <div class="tag">Asia Force</div>
+        <h3>Китайские авто: Haval, Chery, Geely, Changan, Exeed и др.</h3>
+        <p>Официальный представитель Азия Форс. Прошивки MultiMap — три режима: сток, тюнинг под АИ95 и АИ100.</p>
+        <div class="price">от 12 000 ₽</div>
+      </div>
+      <div class="srv rv">
+        <div class="tag">Защита мотора</div>
+        <h3>Kia, Hyundai — против задиров</h3>
+        <p>Стук на холодную, задиры, чек по катализатору? Проверяем катализатор и при риске делаем вырезку Евро-2 за визит.</p>
+        <div class="price">от 16 000 ₽</div>
+      </div>
+      <div class="srv rv">
+        <div class="tag">Индивидуально</div>
+        <h3>Toyota, Lexus</h3>
+        <p>Аккуратная калибровка под мотор и АКПП. Безопасные настройки, сохранение моторесурса.</p>
+        <div class="price">от 15 000 ₽</div>
+      </div>
+      <div class="srv rv">
+        <div class="tag">Выхлоп</div>
+        <h3>Удаление катализатора, Евро-2</h3>
+        <p>Чек по катализатору, плавающие обороты, потеря тяги? Пламегаситель + прошивка Евро-2 за один визит.</p>
+        <div class="price">от 6 000 ₽</div>
+      </div>
+      <div class="srv rv">
+        <div class="tag">Дизель</div>
+        <h3>AdBlue, EGR, сажевый</h3>
+        <p>Ошибки AdBlue и аварийный режим, сажа во впуске, чек по EGR. Отключение и комплексные решения за визит.</p>
+        <div class="price">от 8 000 ₽</div>
+      </div>
+      <div class="srv rv">
+        <div class="tag">Комплекс</div>
+        <h3>EGR + сажевый + Stage 1 (дизель)</h3>
+        <p>Полный комплекс одним заходом: сажевый, EGR и прирост тяги. Замеры при вас.</p>
+        <div class="price">от 14 000 ₽</div>
+      </div>
+      <div class="srv rv">
+        <div class="tag">Свой пост</div>
+        <h3>Сварочные работы выхлопа</h3>
+        <p>Собственный сварочный пост: вырезка, пламегасители, ремонт и замена элементов выхлопа.</p>
+        <div class="price">от 10 000 ₽</div>
+      </div>
+      <div class="srv rv">
+        <div class="tag">ВАЗ</div>
+        <h3>ВАЗ: Евро-2, ИММО</h3>
+        <p>М74, М74.9, ME17: прошивка Евро-2 за визит, отключение ИММО.</p>
+        <div class="price">от 4 500 ₽</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== КАЛЬКУЛЯТОР ПРИРОСТА ===== -->
+<section id="calc">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Калькулятор</div>
+      <h2>Узнай прирост своей машины</h2>
+      <p class="sub">Выбери марку и модель — покажу, что даст Stage 1. Китайские авто — по данным прошивок Азия Форс, остальные марки — по открытым данным тюнинг-ателье.</p>
+    </div>
+    <div class="calc rv">
+      <div class="calc-row">
+        <label>Марка
+          <select id="cBrand"><option value="">— выберите —</option></select>
+        </label>
+        <label>Модель
+          <select id="cModel" disabled><option value="">— выберите —</option></select>
+        </label>
+        <label>Двигатель
+          <select id="cEng" disabled><option value="">— выберите —</option></select>
+        </label>
+      </div>
+      <div id="cResult" class="calc-result" style="display:none">
+        <div class="calc-nums">
+          <div class="cn">
+            <small>Заводская</small>
+            <div class="cn-v"><span id="rH0">—</span> л.с.</div>
+            <div class="cn-m"><span id="rN0">—</span> Нм</div>
+          </div>
+          <div class="cn-arrow">→</div>
+          <div class="cn cn-red">
+            <small>После прошивки — пример</small>
+            <div class="cn-v"><span id="rH1">—</span> л.с.</div>
+            <div class="cn-m"><span id="rN1">—</span> Нм</div>
+          </div>
+          <div class="cn cn-gain">
+            <small>Прирост</small>
+            <div class="cn-v">+<span id="rGH">—</span> л.с.</div>
+            <div class="cn-m">+<span id="rGN">—</span> Нм</div>
+          </div>
+        </div>
+        <p class="calc-feel" id="rFeel"></p>
+        <p class="calc-note">Цифры — пример. Точный результат зависит от мотора, топлива и состояния машины — назову его по телефону. Чип-тюнинг от 12 000 ₽, точную цену скажу сразу.</p>
+        <div class="cta-row">
+          <a class="btn btn-red" href="tel:+79620228962">Позвонить — точная цена и прирост</a>
+          <a class="btn btn-ghost" href="https://wa.me/79620228962" target="_blank" rel="noopener">Написать в WhatsApp</a>
+        </div>
+      </div>
+      <div id="cEmpty" class="calc-note">Не нашли свою модель? Позвоните — подскажу по любой марке: <a href="tel:+79620228962" style="color:#ff2333;font-weight:700">+7 962 022 89 62</a></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .calc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px}
+  .calc-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+  .calc-row label{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;display:block}
+  .calc-row select{width:100%;margin-top:9px;padding:15px 16px;background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:11px;font-size:16px;font-weight:600;appearance:auto}
+  .calc-row select:disabled{opacity:.45}
+  .calc-result{margin-top:28px;border-top:1px solid var(--line);padding-top:28px}
+  .calc-nums{display:grid;grid-template-columns:1fr auto 1fr 1fr;gap:14px;align-items:center}
+  .cn{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .cn small{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .cn-v{font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;margin-top:6px}
+  .cn-m{color:var(--muted);font-weight:700;font-size:15px}
+  .cn-red{border-color:rgba(227,6,19,.45);background:linear-gradient(180deg,rgba(227,6,19,.10),var(--bg2))}
+  .cn-gain .cn-v{color:#ff2333}
+  .cn-arrow{font-size:28px;color:#525b65;font-weight:300}
+  .calc-note{margin-top:18px;color:var(--muted);font-size:13.5px}
+  .calc-result .cta-row{margin-top:20px}
+  @media(max-width:760px){
+    .calc{padding:22px}
+    .calc-row{grid-template-columns:1fr}
+    .calc-nums{grid-template-columns:1fr 1fr}
+    .cn-arrow{display:none}
+  }
+</style>
+
+<script>
+(function(){
+  var DATA = [{"b":"BMW","m":"3 серия","y":"2005–2011","e":"318d, 136 л.с.","h0":136,"h1":185,"n0":320,"n1":400},{"b":"BMW","m":"3 серия","y":"2005–2011","e":"320i бензин, 156 л.с.","h0":156,"h1":170,"n0":200,"n1":220},{"b":"BMW","m":"3 серия","y":"2005–2011","e":"320d, 163 л.с.","h0":163,"h1":210,"n0":380,"n1":420},{"b":"BMW","m":"3 серия","y":"2005–2011","e":"320d, 177 л.с.","h0":177,"h1":209,"n0":350,"n1":417},{"b":"BMW","m":"3 серия","y":"2005–2011","e":"320d, 184 л.с.","h0":184,"h1":210,"n0":380,"n1":420},{"b":"BMW","m":"3 серия","y":"2005–2011","e":"330d, 235 л.с.","h0":235,"h1":280,"n0":520,"n1":600},{"b":"BMW","m":"3 серия","y":"2005–2011","e":"335i, 306 л.с.","h0":306,"h1":350,"n0":400,"n1":500},{"b":"BMW","m":"5 серия","y":"2003–2010","e":"520d, 163 л.с.","h0":163,"h1":210,"n0":380,"n1":420},{"b":"BMW","m":"5 серия","y":"2003–2010","e":"520d, 177 л.с.","h0":177,"h1":208,"n0":350,"n1":420},{"b":"BMW","m":"5 серия","y":"2003–2010","e":"525d, 177 л.с.","h0":177,"h1":215,"n0":400,"n1":480},{"b":"BMW","m":"5 серия","y":"2003–2010","e":"525d, 197 л.с.","h0":197,"h1":250,"n0":400,"n1":500},{"b":"BMW","m":"5 серия","y":"2003–2010","e":"530d, 218 л.с.","h0":218,"h1":260,"n0":500,"n1":580},{"b":"BMW","m":"5 серия","y":"2003–2010","e":"530d, 235 л.с.","h0":235,"h1":280,"n0":500,"n1":600},{"b":"BMW","m":"5 серия","y":"2003–2010","e":"535d, 272 л.с.","h0":272,"h1":320,"n0":560,"n1":660},{"b":"BMW","m":"X3","y":"2004–2010","e":"3.0d, 218 л.с.","h0":218,"h1":248,"n0":500,"n1":565},{"b":"BMW","m":"X3","y":"2004–2010","e":"3.0sd, 286 л.с.","h0":286,"h1":340,"n0":580,"n1":660},{"b":"BMW","m":"X5","y":"2000–2007","e":"3.0d дизель, 184 л.с.","h0":184,"h1":220,"n0":390,"n1":480},{"b":"BMW","m":"X5","y":"2000–2007","e":"3.0d дизель, 218 л.с.","h0":218,"h1":260,"n0":500,"n1":580},{"b":"BMW","m":"X5","y":"2000–2007","e":"3.0i бензин, 231 л.с.","h0":231,"h1":250,"n0":300,"n1":330},{"b":"BMW","m":"X5","y":"2007–2013","e":"3.0d дизель, 235 л.с.","h0":235,"h1":280,"n0":520,"n1":600},{"b":"Mercedes-Benz","m":"C-класс","y":"2007–2014","e":"C200 CDI, 116 л.с.","h0":116,"h1":145,"n0":250,"n1":310},{"b":"Mercedes-Benz","m":"C-класс","y":"2007–2014","e":"C200 CDI, 122 л.с.","h0":122,"h1":152,"n0":270,"n1":325},{"b":"Mercedes-Benz","m":"C-класс","y":"2002–2007","e":"C180 Kompressor, 143 л.с.","h0":143,"h1":173,"n0":220,"n1":260},{"b":"Mercedes-Benz","m":"C-класс","y":"2007–2014","e":"C220 CDI, 143 л.с.","h0":143,"h1":168,"n0":340,"n1":395},{"b":"Mercedes-Benz","m":"C-класс","y":"2007–2014","e":"C220 CDI, 150 л.с.","h0":150,"h1":183,"n0":340,"n1":395},{"b":"Mercedes-Benz","m":"C-класс","y":"2007–2014","e":"C180 CGI 1.6T, 156 л.с.","h0":156,"h1":180,"n0":250,"n1":315},{"b":"Mercedes-Benz","m":"C-класс","y":"2002–2007","e":"C200 Kompressor, 163 л.с.","h0":163,"h1":183,"n0":240,"n1":270},{"b":"Mercedes-Benz","m":"C-класс","y":"2007–2014","e":"2.2 CDI, 170 л.с.","h0":170,"h1":205,"n0":400,"n1":475},{"b":"Mercedes-Benz","m":"C-класс","y":"2014–2021","e":"C200 2.0T, 184 л.с.","h0":184,"h1":250,"n0":300,"n1":410},{"b":"Mercedes-Benz","m":"C-класс","y":"2011–2018","e":"C250 CDI, 205 л.с.","h0":205,"h1":240,"n0":500,"n1":572},{"b":"Mercedes-Benz","m":"E-класс","y":"2002–2009","e":"2.2 CDI, 170 л.с.","h0":170,"h1":205,"n0":400,"n1":475},{"b":"Mercedes-Benz","m":"GLK-класс","y":"2008–2015","e":"220 CDI, 170 л.с.","h0":170,"h1":220,"n0":400,"n1":510},{"b":"Mercedes-Benz","m":"ML","y":"2005–2011","e":"320 CDI, 211 л.с.","h0":211,"h1":260,"n0":510,"n1":600},{"b":"Mercedes-Benz","m":"ML","y":"2005–2011","e":"320 CDI, 224 л.с.","h0":224,"h1":269,"n0":510,"n1":612},{"b":"Mercedes-Benz","m":"Sprinter","y":"2006–...","e":"2.2 CDI, 88 л.с.","h0":88,"h1":114,"n0":220,"n1":275},{"b":"Mercedes-Benz","m":"Sprinter","y":"2006–...","e":"2.2 CDI, 109 л.с.","h0":109,"h1":135,"n0":290,"n1":350},{"b":"Mercedes-Benz","m":"Sprinter","y":"2006–...","e":"2.2 CDI, 129 л.с.","h0":129,"h1":160,"n0":305,"n1":365},{"b":"Mercedes-Benz","m":"Sprinter","y":"2002–2006","e":"2.2 CDI, 150 л.с.","h0":150,"h1":180,"n0":340,"n1":408},{"b":"Audi","m":"A4","y":"2007–2015","e":"1.8 TFSI, 120 л.с.","h0":120,"h1":165,"n0":230,"n1":290},{"b":"Audi","m":"A4","y":"2004–2015","e":"2.0 TDI, 143 л.с.","h0":143,"h1":180,"n0":320,"n1":380},{"b":"Audi","m":"A4","y":"2007–2015","e":"1.8 TFSI, 160 л.с.","h0":160,"h1":200,"n0":250,"n1":310},{"b":"Audi","m":"A4","y":"2008–2015","e":"2.0 TFSI, 180 л.с.","h0":180,"h1":225,"n0":320,"n1":380},{"b":"Audi","m":"A4","y":"2008–2015","e":"2.0 TFSI, 200 л.с.","h0":200,"h1":250,"n0":280,"n1":380},{"b":"Audi","m":"A4","y":"2008–2015","e":"3.0 TDI, 240 л.с.","h0":240,"h1":292,"n0":500,"n1":572},{"b":"Audi","m":"A6","y":"2004–2011","e":"2.0 TDI, 136 л.с.","h0":136,"h1":170,"n0":320,"n1":380},{"b":"Audi","m":"A6","y":"2004–2011","e":"2.0 TDI, 140 л.с.","h0":140,"h1":180,"n0":320,"n1":380},{"b":"Audi","m":"A6","y":"2011–2018","e":"2.0 TDI, 150 л.с.","h0":150,"h1":190,"n0":350,"n1":410},{"b":"Audi","m":"A6","y":"2011–2018","e":"2.0 TDI, 170 л.с.","h0":170,"h1":200,"n0":350,"n1":400},{"b":"Audi","m":"A6","y":"2004–2011","e":"2.7 TDI, 180 л.с.","h0":180,"h1":220,"n0":380,"n1":460},{"b":"Audi","m":"A6","y":"2004–2011","e":"3.0 TDI, 204 л.с.","h0":204,"h1":250,"n0":400,"n1":500},{"b":"Audi","m":"A6","y":"2011–2018","e":"2.0 TFSI, 211 л.с.","h0":211,"h1":241,"n0":350,"n1":405},{"b":"Audi","m":"A6","y":"2008–2011","e":"3.0 TDI, 211 л.с.","h0":211,"h1":300,"n0":450,"n1":550},{"b":"Audi","m":"A6","y":"2008–2011","e":"3.0 TDI, 245 л.с.","h0":245,"h1":297,"n0":500,"n1":572},{"b":"Audi","m":"Q7","y":"2009–2015","e":"3.0 TDI, 240 л.с.","h0":240,"h1":300,"n0":550,"n1":620},{"b":"Toyota","m":"Avensis","y":"2009–2018","e":"1.6 D-4D, 112 л.с.","h0":112,"h1":150,"n0":270,"n1":320},{"b":"Toyota","m":"Avensis","y":"2009–2018","e":"2.0 D-4D, 143 л.с.","h0":143,"h1":180,"n0":320,"n1":400},{"b":"Toyota","m":"Avensis","y":"2009–2018","e":"2.2 D-4D, 150 л.с.","h0":150,"h1":190,"n0":340,"n1":440},{"b":"Toyota","m":"Camry","y":"2006–2011","e":"2.4 бензин, 167 л.с.","h0":167,"h1":185,"n0":224,"n1":245},{"b":"Toyota","m":"Camry","y":"2012–2020","e":"2.5 бензин, 181 л.с.","h0":181,"h1":195,"n0":231,"n1":250},{"b":"Toyota","m":"Camry","y":"2020–2024","e":"2.5 бензин, 200 л.с.","h0":200,"h1":225,"n0":243,"n1":270},{"b":"Toyota","m":"Camry","y":"2012–2017","e":"3.5 V6, 249 л.с.","h0":249,"h1":280,"n0":356,"n1":385},{"b":"Toyota","m":"Corolla","y":"2006–2018","e":"1.6 бензин, 122 л.с.","h0":122,"h1":135,"n0":147,"n1":170},{"b":"Toyota","m":"Corolla","y":"2006–2018","e":"1.6 бензин, 124 л.с.","h0":124,"h1":138,"n0":157,"n1":180},{"b":"Toyota","m":"Hilux","y":"2006–2016","e":"2.5 D-4D, 144 л.с.","h0":144,"h1":175,"n0":341,"n1":410},{"b":"Toyota","m":"Land Cruiser 200","y":"2015–...","e":"4.5 дизель, 249 л.с.","h0":249,"h1":330,"n0":650,"n1":840},{"b":"Toyota","m":"Land Cruiser Prado","y":"2002–2009","e":"2.7 бензин, 150 л.с.","h0":150,"h1":176,"n0":240,"n1":265},{"b":"Toyota","m":"Land Cruiser Prado","y":"2017–2024","e":"2.7 бензин, 163 л.с.","h0":163,"h1":185,"n0":246,"n1":280},{"b":"Toyota","m":"Land Cruiser Prado","y":"2009–2021","e":"4.0 бензин, 249 л.с.","h0":249,"h1":275,"n0":381,"n1":405},{"b":"Toyota","m":"Land Cruiser Prado","y":"2002–2009","e":"4.0 бензин, 276 л.с.","h0":276,"h1":305,"n0":387,"n1":415},{"b":"Toyota","m":"RAV4","y":"2013–2018","e":"2.0 бензин, 146 л.с.","h0":146,"h1":165,"n0":187,"n1":216},{"b":"Toyota","m":"RAV4","y":"2013–2018","e":"2.0 бензин, 148 л.с.","h0":148,"h1":165,"n0":190,"n1":210},{"b":"Nissan","m":"Almera","y":"2012–2018","e":"1.6 бензин, 102 л.с.","h0":102,"h1":117,"n0":156,"n1":179},{"b":"Nissan","m":"Almera","y":"2002–2009","e":"1.8 бензин, 115 л.с.","h0":115,"h1":130,"n0":158,"n1":180},{"b":"Nissan","m":"Almera Classic","y":"2005–2012","e":"1.6 бензин, 107 л.с.","h0":107,"h1":120,"n0":150,"n1":170},{"b":"Nissan","m":"Juke","y":"2010–...","e":"1.6 бензин, 117 л.с.","h0":117,"h1":130,"n0":157,"n1":180},{"b":"Nissan","m":"Juke","y":"2010–...","e":"1.6 DIG-T, 190 л.с.","h0":190,"h1":215,"n0":240,"n1":285},{"b":"Nissan","m":"Murano","y":"2008–2014","e":"3.5 V6, 249 л.с.","h0":249,"h1":266,"n0":325,"n1":351},{"b":"Nissan","m":"Navara","y":"2005–2015","e":"2.5 dCi, 171 л.с.","h0":171,"h1":205,"n0":403,"n1":465},{"b":"Nissan","m":"Pathfinder","y":"2005–2012","e":"2.5 dCi, 174 л.с.","h0":174,"h1":210,"n0":403,"n1":465},{"b":"Nissan","m":"Pathfinder","y":"2010–...","e":"3.0 dCi, 231 л.с.","h0":231,"h1":275,"n0":575,"n1":660},{"b":"Nissan","m":"Patrol","y":"2010–2020","e":"5.6 V8, 405 л.с.","h0":405,"h1":433,"n0":560,"n1":599},{"b":"Nissan","m":"Qashqai","y":"2013–2020","e":"1.5 dCi, 106 л.с.","h0":106,"h1":135,"n0":240,"n1":290},{"b":"Nissan","m":"Qashqai","y":"2010–2013","e":"1.6 бензин, 115 л.с.","h0":115,"h1":130,"n0":156,"n1":181},{"b":"Nissan","m":"Qashqai","y":"2006–2013","e":"2.0 бензин, 141 л.с.","h0":141,"h1":155,"n0":196,"n1":220},{"b":"Nissan","m":"Qashqai","y":"2013–2020","e":"2.0 бензин, 144 л.с.","h0":144,"h1":160,"n0":200,"n1":225},{"b":"Nissan","m":"Qashqai","y":"2013–2020","e":"2.0 dCi дизель, 150 л.с.","h0":150,"h1":185,"n0":320,"n1":400},{"b":"Nissan","m":"Teana","y":"2008–2014","e":"3.5 V6, 249 л.с.","h0":249,"h1":266,"n0":326,"n1":350},{"b":"Nissan","m":"Tiida","y":"2007–2012","e":"1.6 бензин, 110 л.с.","h0":110,"h1":125,"n0":147,"n1":165},{"b":"Nissan","m":"X-Trail","y":"2007–2015","e":"2.0 бензин, 140 л.с.","h0":140,"h1":154,"n0":196,"n1":216},{"b":"Mazda","m":"2","y":"2007–2014","e":"1.2 бензин, 75 л.с.","h0":75,"h1":86,"n0":110,"n1":122},{"b":"Mazda","m":"2","y":"2007–2014","e":"1.5 бензин, 113 л.с.","h0":113,"h1":126,"n0":140,"n1":158},{"b":"Mazda","m":"3","y":"2003–2009","e":"2.0 бензин, 150 л.с.","h0":150,"h1":168,"n0":187,"n1":210},{"b":"Mazda","m":"3","y":"2013–2018","e":"2.2 SkyActiv-D, 150 л.с.","h0":150,"h1":182,"n0":360,"n1":415},{"b":"Mazda","m":"3 MPS","y":"2006–2013","e":"2.3 Turbo, 260 л.с.","h0":260,"h1":305,"n0":380,"n1":450},{"b":"Mazda","m":"5","y":"2005–2010","e":"1.8 бензин, 120 л.с.","h0":120,"h1":134,"n0":165,"n1":182},{"b":"Mazda","m":"5","y":"2005–2010","e":"2.0 CD дизель, 143 л.с.","h0":143,"h1":170,"n0":360,"n1":440},{"b":"Mazda","m":"6","y":"2002–2005","e":"2.0 бензин, 141 л.с.","h0":141,"h1":158,"n0":181,"n1":206},{"b":"Mazda","m":"6","y":"2005–2008","e":"2.0 бензин, 147 л.с.","h0":147,"h1":165,"n0":185,"n1":210},{"b":"Mazda","m":"BT-50","y":"2011–2015","e":"2.5 TD, 143 л.с.","h0":143,"h1":172,"n0":330,"n1":396},{"b":"Mazda","m":"CX-5","y":"2011–2017","e":"2.0 бензин, 150 л.с.","h0":150,"h1":175,"n0":210,"n1":225},{"b":"Mazda","m":"CX-5","y":"2011–...","e":"2.0 бензин, 155 л.с.","h0":155,"h1":171,"n0":210,"n1":242},{"b":"Mazda","m":"CX-7","y":"2006–2012","e":"2.3 Turbo, 238 л.с.","h0":238,"h1":270,"n0":350,"n1":425},{"b":"Mazda","m":"CX-9","y":"2016–...","e":"2.5 Turbo, 231 л.с.","h0":231,"h1":270,"n0":420,"n1":480},{"b":"Mazda","m":"CX-9","y":"2006–2015","e":"3.7 V6, 273 л.с.","h0":273,"h1":293,"n0":366,"n1":394},{"b":"Mazda","m":"Tribute","y":"2000–2007","e":"2.3 бензин, 150 л.с.","h0":150,"h1":162,"n0":200,"n1":220},{"b":"Honda","m":"Accord","y":"2003–2008","e":"2.0 TDI, 105 л.с.","h0":105,"h1":129,"n0":210,"n1":262},{"b":"Honda","m":"Accord","y":"2003–2007","e":"2.0 бензин, 155 л.с.","h0":155,"h1":172,"n0":190,"n1":220},{"b":"Honda","m":"Accord","y":"2003–2007","e":"2.4 бензин, 190 л.с.","h0":190,"h1":207,"n0":220,"n1":242},{"b":"Honda","m":"Accord","y":"2008–2012","e":"2.4 бензин, 200 л.с.","h0":200,"h1":218,"n0":234,"n1":255},{"b":"Honda","m":"CR-V","y":"2001–2006","e":"2.0 бензин, 128 л.с.","h0":128,"h1":145,"n0":182,"n1":210},{"b":"Honda","m":"CR-V","y":"2006–2011","e":"2.0 бензин, 150 л.с.","h0":150,"h1":170,"n0":196,"n1":212},{"b":"Honda","m":"CR-V","y":"2006–2011","e":"2.4 бензин, 166 л.с.","h0":166,"h1":185,"n0":220,"n1":245},{"b":"Honda","m":"Civic","y":"2006–2011","e":"1.8 бензин, 140 л.с.","h0":140,"h1":154,"n0":174,"n1":190},{"b":"Honda","m":"Civic","y":"2006–2011","e":"2.2 CTDi, 140 л.с.","h0":140,"h1":172,"n0":340,"n1":400},{"b":"Honda","m":"Civic Type-R","y":"2006–2011","e":"2.0 бензин, 200 л.с.","h0":200,"h1":218,"n0":196,"n1":225},{"b":"Honda","m":"FR-V","y":"2004–2009","e":"2.2 CTDi, 140 л.с.","h0":140,"h1":200,"n0":340,"n1":425},{"b":"Honda","m":"Fit","y":"2002–2013","e":"1.3 бензин, 100 л.с.","h0":100,"h1":110,"n0":127,"n1":146},{"b":"Honda","m":"Fit","y":"2002–2013","e":"1.5 бензин, 110 л.с.","h0":110,"h1":121,"n0":143,"n1":164},{"b":"Honda","m":"Fit Aria","y":"2002–2013","e":"1.5 бензин, 90 л.с.","h0":90,"h1":99,"n0":131,"n1":151},{"b":"Honda","m":"Jazz","y":"2001–2008","e":"1.2 бензин, 78 л.с.","h0":78,"h1":92,"n0":110,"n1":125},{"b":"Honda","m":"Jazz","y":"2001–2008","e":"1.5 бензин, 120 л.с.","h0":120,"h1":132,"n0":145,"n1":160},{"b":"Kia","m":"Carens","y":"2006–2013","e":"1.6 бензин, 105 л.с.","h0":105,"h1":119,"n0":144,"n1":165},{"b":"Kia","m":"Carens","y":"2006–2013","e":"1.8 бензин, 126 л.с.","h0":126,"h1":141,"n0":165,"n1":190},{"b":"Kia","m":"Carnival","y":"2006–2014","e":"2.9 CRDi, 145 л.с.","h0":145,"h1":180,"n0":314,"n1":408},{"b":"Kia","m":"Ceed","y":"2012–2018","e":"1.4 бензин, 109 л.с.","h0":109,"h1":119,"n0":137,"n1":154},{"b":"Kia","m":"Ceed","y":"2012–2018","e":"1.6 бензин, 122 л.с.","h0":122,"h1":133,"n0":154,"n1":164},{"b":"Kia","m":"Ceed","y":"2012–2018","e":"1.6 бензин, 130 л.с.","h0":130,"h1":141,"n0":157,"n1":173},{"b":"Kia","m":"Ceed","y":"2006–2012","e":"2.0 бензин, 143 л.с.","h0":143,"h1":160,"n0":157,"n1":191},{"b":"Kia","m":"Ceed","y":"2018–...","e":"1.6 T-GDI, 204 л.с.","h0":204,"h1":236,"n0":265,"n1":310},{"b":"Kia","m":"Cerato","y":"2013–2019","e":"1.6 бензин, 130 л.с.","h0":130,"h1":140,"n0":157,"n1":169},{"b":"Kia","m":"Cerato","y":"2008–2013","e":"2.0 бензин, 143 л.с.","h0":143,"h1":157,"n0":186,"n1":205},{"b":"Kia","m":"K5 / Optima","y":"2019–...","e":"1.6 T-GDI, 180 л.с.","h0":180,"h1":220,"n0":265,"n1":310},{"b":"Kia","m":"Magentis","y":"2006–2010","e":"2.0 бензин, 150 л.с.","h0":150,"h1":164,"n0":194,"n1":210},{"b":"Kia","m":"Magentis","y":"2006–2010","e":"2.5 бензин, 169 л.с.","h0":169,"h1":185,"n0":230,"n1":255},{"b":"Kia","m":"Picanto","y":"2011–2017","e":"1.0 бензин, 62 л.с.","h0":62,"h1":71,"n0":90,"n1":101},{"b":"Kia","m":"Picanto","y":"2011–2017","e":"1.1 бензин, 65 л.с.","h0":65,"h1":78,"n0":94,"n1":107},{"b":"Kia","m":"Rio","y":"2011–2017","e":"1.4 бензин, 100 л.с.","h0":100,"h1":112,"n0":132,"n1":145},{"b":"Kia","m":"Rio","y":"2011–2020","e":"1.6 бензин, 123 л.с.","h0":123,"h1":135,"n0":155,"n1":171},{"b":"Kia","m":"Seltos","y":"2019–...","e":"1.5 бензин, 115 л.с.","h0":115,"h1":129,"n0":144,"n1":159},{"b":"Kia","m":"Seltos","y":"2019–...","e":"1.6 бензин, 123 л.с.","h0":123,"h1":135,"n0":151,"n1":168},{"b":"Kia","m":"Seltos","y":"2019–...","e":"2.0 бензин, 149 л.с.","h0":149,"h1":160,"n0":180,"n1":198},{"b":"Kia","m":"Seltos","y":"2019–...","e":"1.6 T-GDI, 177 л.с.","h0":177,"h1":220,"n0":265,"n1":330},{"b":"Kia","m":"Sorento","y":"2006–2012","e":"2.5 CRDi, 170 л.с.","h0":170,"h1":203,"n0":398,"n1":501},{"b":"Kia","m":"Sorento","y":"2012–2018","e":"2.4 бензин, 175 л.с.","h0":175,"h1":192,"n0":227,"n1":249},{"b":"Kia","m":"Sorento","y":"2012–2018","e":"2.0 CRDi дизель, 184 л.с.","h0":184,"h1":210,"n0":400,"n1":460},{"b":"Kia","m":"Sorento","y":"2012–2018","e":"2.2 CRDi дизель, 197 л.с.","h0":197,"h1":230,"n0":436,"n1":500},{"b":"Kia","m":"Sportage","y":"2010–2016","e":"2.0 CRDi дизель, 136 л.с.","h0":136,"h1":170,"n0":371,"n1":410},{"b":"Kia","m":"Sportage","y":"2010–2016","e":"2.0 бензин, 150 л.с.","h0":150,"h1":165,"n0":192,"n1":210},{"b":"Kia","m":"Sportage","y":"2016–2021","e":"2.0 бензин, 166 л.с.","h0":166,"h1":183,"n0":205,"n1":236},{"b":"Kia","m":"Sportage","y":"2016–2021","e":"2.0 CRDi дизель, 185 л.с.","h0":185,"h1":205,"n0":392,"n1":460},{"b":"Hyundai","m":"Accent","y":"2006–2011","e":"1.3 бензин, 84 л.с.","h0":84,"h1":96,"n0":113,"n1":128},{"b":"Hyundai","m":"Accent","y":"2006–2011","e":"1.5 бензин, 90 л.с.","h0":90,"h1":102,"n0":132,"n1":150},{"b":"Hyundai","m":"Accent","y":"2011–2017","e":"1.6 бензин, 105 л.с.","h0":105,"h1":120,"n0":143,"n1":165},{"b":"Hyundai","m":"Creta","y":"2016–2020","e":"1.6 бензин, 123 л.с.","h0":123,"h1":135,"n0":155,"n1":171},{"b":"Hyundai","m":"Creta","y":"2020–...","e":"2.0 бензин, 150 л.с.","h0":150,"h1":164,"n0":201,"n1":220},{"b":"Hyundai","m":"Elantra","y":"2011–2016","e":"1.6 бензин, 122 л.с.","h0":122,"h1":140,"n0":154,"n1":177},{"b":"Hyundai","m":"Elantra","y":"2006–2011","e":"2.0 бензин, 141 л.с.","h0":141,"h1":155,"n0":186,"n1":205},{"b":"Hyundai","m":"Elantra","y":"2011–2016","e":"2.0 бензин, 143 л.с.","h0":143,"h1":157,"n0":186,"n1":205},{"b":"Hyundai","m":"Matrix","y":"2001–2010","e":"1.8 бензин, 123 л.с.","h0":123,"h1":135,"n0":162,"n1":189},{"b":"Hyundai","m":"Santa Fe","y":"2006–2012","e":"2.0 CRDi дизель, 125 л.с.","h0":125,"h1":159,"n0":284,"n1":360},{"b":"Hyundai","m":"Santa Fe","y":"2012–2018","e":"2.4 бензин, 174 л.с.","h0":174,"h1":192,"n0":226,"n1":256},{"b":"Hyundai","m":"Santa Fe","y":"2012–2018","e":"2.2 CRDi дизель, 197 л.с.","h0":197,"h1":230,"n0":422,"n1":500},{"b":"Hyundai","m":"Solaris","y":"2010–2020","e":"1.4 бензин, 107 л.с.","h0":107,"h1":120,"n0":135,"n1":155},{"b":"Hyundai","m":"Solaris","y":"2010–2020","e":"1.6 бензин, 123 л.с.","h0":123,"h1":135,"n0":155,"n1":171},{"b":"Hyundai","m":"Sonata","y":"2009–2014","e":"2.0 бензин, 150 л.с.","h0":150,"h1":165,"n0":198,"n1":218},{"b":"Hyundai","m":"Sonata","y":"2014–2019","e":"2.0 бензин, 150 л.с.","h0":150,"h1":164,"n0":192,"n1":209},{"b":"Hyundai","m":"Tucson","y":"2020–...","e":"1.6 T-GDI, 150 л.с.","h0":150,"h1":220,"n0":250,"n1":330},{"b":"Hyundai","m":"i30","y":"2007–2012","e":"1.6 бензин, 122 л.с.","h0":122,"h1":135,"n0":154,"n1":186},{"b":"Hyundai","m":"ix35","y":"2010–2015","e":"2.0 CRDi дизель, 136 л.с.","h0":136,"h1":170,"n0":320,"n1":390},{"b":"Hyundai","m":"ix35","y":"2010–2015","e":"2.0 бензин, 150 л.с.","h0":150,"h1":165,"n0":197,"n1":217},{"b":"Hyundai","m":"ix35","y":"2010–2015","e":"2.0 CRDi дизель, 184 л.с.","h0":184,"h1":224,"n0":392,"n1":450},{"b":"Volkswagen","m":"Golf","y":"2012–2019","e":"1.4 TSI, 150 л.с.","h0":150,"h1":180,"n0":250,"n1":280},{"b":"Volkswagen","m":"Jetta","y":"2011–2018","e":"1.6 бензин, 105 л.с.","h0":105,"h1":118,"n0":148,"n1":164},{"b":"Volkswagen","m":"Jetta","y":"2011–2018","e":"1.6 бензин, 110 л.с.","h0":110,"h1":121,"n0":155,"n1":170},{"b":"Volkswagen","m":"Jetta","y":"2011–2018","e":"1.4 TSI, 125 л.с.","h0":125,"h1":167,"n0":200,"n1":262},{"b":"Volkswagen","m":"Jetta","y":"2011–2018","e":"1.4 TSI, 150 л.с.","h0":150,"h1":180,"n0":240,"n1":300},{"b":"Volkswagen","m":"Passat","y":"2015–2019","e":"1.8 TSI, 180 л.с.","h0":180,"h1":240,"n0":250,"n1":360},{"b":"Volkswagen","m":"Polo","y":"2015–2020","e":"1.4 TSI, 125 л.с.","h0":125,"h1":154,"n0":200,"n1":254},{"b":"Volkswagen","m":"Tiguan","y":"2007–2016","e":"2.0 TDI дизель, 140 л.с.","h0":140,"h1":177,"n0":320,"n1":395},{"b":"Volkswagen","m":"Tiguan","y":"2015–2020","e":"1.4 TSI, 150 л.с.","h0":150,"h1":180,"n0":250,"n1":290},{"b":"Volkswagen","m":"Tiguan","y":"2011–2016","e":"2.0 TDI дизель, 150 л.с.","h0":150,"h1":190,"n0":340,"n1":400},{"b":"Volkswagen","m":"Tiguan","y":"2020–...","e":"2.0 TSI, 180 л.с.","h0":180,"h1":250,"n0":320,"n1":420},{"b":"Volkswagen","m":"Tiguan","y":"2011–2016","e":"2.0 TDI, 190 л.с.","h0":190,"h1":220,"n0":380,"n1":450},{"b":"Volkswagen","m":"Tiguan","y":"2016–...","e":"2.0 TSI, 200 л.с.","h0":200,"h1":240,"n0":280,"n1":360},{"b":"Volkswagen","m":"Tiguan","y":"2016–...","e":"2.0 TSI, 220 л.с.","h0":220,"h1":265,"n0":350,"n1":400},{"b":"Volkswagen","m":"Tiguan","y":"2011–2016","e":"2.0 TDI Bi-Turbo, 240 л.с.","h0":240,"h1":290,"n0":500,"n1":580},{"b":"Volkswagen","m":"Touareg","y":"2010–2014","e":"3.0 TDI, 240 л.с.","h0":240,"h1":290,"n0":550,"n1":620},{"b":"Skoda","m":"Fabia","y":"2007–2014","e":"1.2 TDI, 75 л.с.","h0":75,"h1":97,"n0":180,"n1":210},{"b":"Skoda","m":"Fabia","y":"2007–2014","e":"1.4 TDI, 80 л.с.","h0":80,"h1":103,"n0":195,"n1":240},{"b":"Skoda","m":"Octavia","y":"2013–2020","e":"1.4 TSI, 140 л.с.","h0":140,"h1":180,"n0":250,"n1":320},{"b":"Skoda","m":"Octavia","y":"2013–2020","e":"2.0 TDI, 140 л.с.","h0":140,"h1":170,"n0":320,"n1":380},{"b":"Skoda","m":"Octavia","y":"2015–2020","e":"1.4 TSI, 150 л.с.","h0":150,"h1":180,"n0":250,"n1":310},{"b":"Skoda","m":"Octavia","y":"2015–2020","e":"2.0 TDI, 150 л.с.","h0":150,"h1":180,"n0":320,"n1":390},{"b":"Skoda","m":"Rapid","y":"2012–2019","e":"1.6 бензин, 110 л.с.","h0":110,"h1":121,"n0":155,"n1":170},{"b":"Skoda","m":"Superb","y":"2008–2015","e":"1.6 TDI, 105 л.с.","h0":105,"h1":131,"n0":250,"n1":300},{"b":"Skoda","m":"Superb","y":"2008–2015","e":"2.0 TDI, 140 л.с.","h0":140,"h1":170,"n0":320,"n1":395},{"b":"Skoda","m":"Superb","y":"2001–2008","e":"2.5 TDI, 155 л.с.","h0":155,"h1":184,"n0":310,"n1":385},{"b":"Skoda","m":"Superb","y":"2008–2015","e":"2.0 TDI, 170 л.с.","h0":170,"h1":200,"n0":350,"n1":410},{"b":"Skoda","m":"Yeti","y":"2009–2017","e":"1.2 TSI, 105 л.с.","h0":105,"h1":132,"n0":175,"n1":204},{"b":"Skoda","m":"Yeti","y":"2009–2017","e":"1.4 TSI, 122 л.с.","h0":122,"h1":146,"n0":200,"n1":250},{"b":"Skoda","m":"Yeti","y":"2009–2017","e":"2.0 TDI, 140 л.с.","h0":140,"h1":172,"n0":320,"n1":392},{"b":"Skoda","m":"Yeti","y":"2009–2017","e":"1.8 TSI, 152 л.с.","h0":152,"h1":209,"n0":250,"n1":307},{"b":"Renault","m":"Duster","y":"2015–...","e":"1.5 dCi дизель, 90 л.с.","h0":90,"h1":115,"n0":200,"n1":240},{"b":"Renault","m":"Duster","y":"2010–2015","e":"1.6 бензин, 102 л.с.","h0":102,"h1":115,"n0":145,"n1":165},{"b":"Renault","m":"Duster","y":"2015–...","e":"1.5 dCi дизель, 110 л.с.","h0":110,"h1":140,"n0":240,"n1":280},{"b":"Renault","m":"Duster","y":"2010–2015","e":"2.0 бензин, 135 л.с.","h0":135,"h1":148,"n0":195,"n1":215},{"b":"Renault","m":"Kangoo","y":"1998–2008","e":"1.5 dCi, 85 л.с.","h0":85,"h1":110,"n0":200,"n1":250},{"b":"Renault","m":"Kangoo","y":"2008–...","e":"1.5 dCi, 105 л.с.","h0":105,"h1":130,"n0":240,"n1":290},{"b":"Renault","m":"Kangoo","y":"2008–...","e":"1.6 бензин, 105 л.с.","h0":105,"h1":124,"n0":148,"n1":176},{"b":"Renault","m":"Kaptur","y":"2016–2020","e":"1.6 бензин, 114 л.с.","h0":114,"h1":125,"n0":156,"n1":179},{"b":"Renault","m":"Logan","y":"2014–2020","e":"1.6 бензин, 102 л.с.","h0":102,"h1":112,"n0":145,"n1":159},{"b":"Renault","m":"Megane","y":"2002–2009","e":"1.5 dCi, 90 л.с.","h0":90,"h1":110,"n0":200,"n1":240},{"b":"Renault","m":"Megane","y":"2008–2016","e":"1.6 бензин, 106 л.с.","h0":106,"h1":117,"n0":145,"n1":160},{"b":"Renault","m":"Megane","y":"2008–2016","e":"1.5 dCi, 106 л.с.","h0":106,"h1":130,"n0":240,"n1":280},{"b":"Renault","m":"Megane","y":"2008–2016","e":"1.6 бензин, 110 л.с.","h0":110,"h1":125,"n0":151,"n1":170},{"b":"Renault","m":"Megane","y":"2002–2009","e":"1.6 бензин, 115 л.с.","h0":115,"h1":126,"n0":152,"n1":170},{"b":"Renault","m":"Scenic","y":"2003–2009","e":"1.9 dCi, 102 л.с.","h0":102,"h1":132,"n0":200,"n1":250},{"b":"Renault","m":"Scenic","y":"2003–2009","e":"1.6 бензин, 115 л.с.","h0":115,"h1":126,"n0":152,"n1":170},{"b":"Mitsubishi","m":"ASX","y":"2010–2020","e":"1.6 бензин, 117 л.с.","h0":117,"h1":128,"n0":154,"n1":170},{"b":"Mitsubishi","m":"ASX","y":"2010–2020","e":"1.8 бензин, 140 л.с.","h0":140,"h1":154,"n0":177,"n1":194},{"b":"Mitsubishi","m":"ASX","y":"2010–2020","e":"2.0 бензин, 150 л.с.","h0":150,"h1":163,"n0":197,"n1":215},{"b":"Mitsubishi","m":"L200","y":"2006–2015","e":"2.5 Di-D, 136 л.с.","h0":136,"h1":175,"n0":314,"n1":360},{"b":"Mitsubishi","m":"L200","y":"2013–2015","e":"2.5 Di-D, 178 л.с.","h0":178,"h1":210,"n0":350,"n1":450},{"b":"Mitsubishi","m":"Outlander","y":"2006–2012","e":"2.0 бензин, 136 л.с.","h0":136,"h1":151,"n0":174,"n1":200},{"b":"Mitsubishi","m":"Outlander","y":"2006–2012","e":"2.0 DI-D, 140 л.с.","h0":140,"h1":173,"n0":310,"n1":391},{"b":"Mitsubishi","m":"Outlander","y":"2006–2012","e":"2.2 DI-D, 156 л.с.","h0":156,"h1":210,"n0":375,"n1":473},{"b":"Mitsubishi","m":"Outlander","y":"2012–2021","e":"2.0 Turbo, 202 л.с.","h0":202,"h1":237,"n0":303,"n1":384},{"b":"Mitsubishi","m":"Outlander XL","y":"2006–2012","e":"2.4 бензин, 170 л.с.","h0":170,"h1":185,"n0":232,"n1":255},{"b":"Mitsubishi","m":"Outlander XL","y":"2006–2012","e":"3.0 V6, 220 л.с.","h0":220,"h1":237,"n0":276,"n1":296},{"b":"Mitsubishi","m":"Pajero 3","y":"2000–2006","e":"3.0 V6, 170 л.с.","h0":170,"h1":188,"n0":255,"n1":280},{"b":"Mitsubishi","m":"Pajero 3","y":"2000–2006","e":"3.5 V6, 202 л.с.","h0":202,"h1":220,"n0":318,"n1":345},{"b":"Mitsubishi","m":"Pajero 4","y":"2006–...","e":"3.2 Di-D, 165 л.с.","h0":165,"h1":200,"n0":381,"n1":475},{"b":"Mitsubishi","m":"Pajero 4","y":"2006–...","e":"3.2 Di-D, 190 л.с.","h0":190,"h1":230,"n0":441,"n1":530},{"b":"Mitsubishi","m":"Pajero 4","y":"2006–...","e":"3.8 V6, 250 л.с.","h0":250,"h1":275,"n0":329,"n1":355},{"b":"Mitsubishi","m":"Pajero Sport","y":"2008–2015","e":"3.0 V6, 170 л.с.","h0":170,"h1":188,"n0":255,"n1":280},{"b":"Subaru","m":"Forester","y":"2002–2008","e":"2.0 бензин, 125 л.с.","h0":125,"h1":136,"n0":150,"n1":170},{"b":"Subaru","m":"Forester","y":"2010–2018","e":"2.0D дизель, 147 л.с.","h0":147,"h1":185,"n0":350,"n1":410},{"b":"Subaru","m":"Forester","y":"2008–2016","e":"2.0 бензин, 150 л.с.","h0":150,"h1":165,"n0":196,"n1":225},{"b":"Subaru","m":"Forester","y":"2008–2016","e":"2.0 бензин, 158 л.с.","h0":158,"h1":173,"n0":186,"n1":202},{"b":"Subaru","m":"Forester","y":"2008–2016","e":"2.5 бензин, 173 л.с.","h0":173,"h1":188,"n0":229,"n1":250},{"b":"Subaru","m":"Forester","y":"2004–2008","e":"2.0 Turbo, 177 л.с.","h0":177,"h1":209,"n0":245,"n1":300},{"b":"Subaru","m":"Forester","y":"2008–2016","e":"2.5 Turbo, 230 л.с.","h0":230,"h1":270,"n0":320,"n1":375},{"b":"Subaru","m":"Impreza","y":"2007–2011","e":"2.0 бензин, 115 л.с.","h0":115,"h1":128,"n0":170,"n1":192},{"b":"Subaru","m":"Impreza WRX","y":"2007–2014","e":"2.0 Turbo, 218 л.с.","h0":218,"h1":248,"n0":292,"n1":348},{"b":"Subaru","m":"Impreza WRX STI","y":"2007–2014","e":"2.5 Turbo, 280 л.с.","h0":280,"h1":314,"n0":392,"n1":450},{"b":"Subaru","m":"Legacy","y":"2003–2009","e":"2.0 бензин, 138 л.с.","h0":138,"h1":156,"n0":186,"n1":212},{"b":"Subaru","m":"Legacy","y":"2009–2014","e":"2.0D дизель, 150 л.с.","h0":150,"h1":180,"n0":350,"n1":375},{"b":"Subaru","m":"Legacy","y":"2003–2009","e":"2.5 бензин, 165 л.с.","h0":165,"h1":182,"n0":220,"n1":252},{"b":"Subaru","m":"Legacy","y":"2003–2009","e":"2.0 Turbo, 200 л.с.","h0":200,"h1":235,"n0":260,"n1":333},{"b":"Subaru","m":"Outback","y":"2009–2014","e":"2.5 бензин, 173 л.с.","h0":173,"h1":191,"n0":227,"n1":260},{"b":"Ford","m":"Focus 2","y":"2004–2011","e":"1.8 TDCi, 100 л.с.","h0":100,"h1":131,"n0":240,"n1":319},{"b":"Ford","m":"Focus 2","y":"2004–2011","e":"1.6 бензин, 101 л.с.","h0":101,"h1":115,"n0":140,"n1":160},{"b":"Ford","m":"Focus 2","y":"2004–2011","e":"1.6 TDCi, 110 л.с.","h0":110,"h1":141,"n0":204,"n1":269},{"b":"Ford","m":"Focus 2","y":"2004–2011","e":"1.6 бензин, 115 л.с.","h0":115,"h1":125,"n0":155,"n1":170},{"b":"Ford","m":"Focus 3","y":"2011–2018","e":"1.6 бензин, 105 л.с.","h0":105,"h1":129,"n0":150,"n1":169},{"b":"Ford","m":"Focus 3","y":"2011–2018","e":"1.6 EcoBoost, 150 л.с.","h0":150,"h1":195,"n0":240,"n1":340},{"b":"Ford","m":"Focus 3","y":"2011–2018","e":"2.0 бензин, 150 л.с.","h0":150,"h1":179,"n0":202,"n1":239},{"b":"Ford","m":"Kuga","y":"2008–2012","e":"2.0 TDCi, 136 л.с.","h0":136,"h1":170,"n0":320,"n1":390},{"b":"Ford","m":"Kuga","y":"2008–2012","e":"1.6 Turbo, 150 л.с.","h0":150,"h1":180,"n0":240,"n1":290},{"b":"Ford","m":"Kuga","y":"2013–2019","e":"1.5 Turbo, 150 л.с.","h0":150,"h1":170,"n0":212,"n1":242},{"b":"Ford","m":"Mondeo","y":"2000–2007","e":"2.0 TDCi, 115 л.с.","h0":115,"h1":145,"n0":280,"n1":340},{"b":"Ford","m":"Mondeo","y":"2000–2007","e":"2.0 бензин, 132 л.с.","h0":132,"h1":147,"n0":175,"n1":200},{"b":"Ford","m":"Mondeo","y":"2007–2014","e":"2.0 TDCi, 140 л.с.","h0":140,"h1":170,"n0":320,"n1":380},{"b":"Ford","m":"Transit","y":"2006–2013","e":"2.2 TDCi, 85 л.с.","h0":85,"h1":110,"n0":250,"n1":300},{"b":"Ford","m":"Transit","y":"2006–2013","e":"2.2 TDCi, 115 л.с.","h0":115,"h1":130,"n0":300,"n1":350},{"b":"Opel","m":"Astra J","y":"2010–2015","e":"1.6 бензин, 115 л.с.","h0":115,"h1":125,"n0":155,"n1":170},{"b":"Opel","m":"Astra J","y":"2010–2015","e":"1.4 Turbo, 120 л.с.","h0":120,"h1":165,"n0":200,"n1":250},{"b":"Opel","m":"Astra J","y":"2010–2015","e":"1.4 Turbo, 140 л.с.","h0":140,"h1":175,"n0":200,"n1":256},{"b":"Opel","m":"Astra J","y":"2010–2015","e":"1.6 Turbo, 180 л.с.","h0":180,"h1":210,"n0":230,"n1":280},{"b":"Opel","m":"Corsa","y":"2000–2006","e":"1.7 DTI, 75 л.с.","h0":75,"h1":97,"n0":132,"n1":185},{"b":"Opel","m":"Corsa","y":"2000–2006","e":"1.4 бензин, 90 л.с.","h0":90,"h1":100,"n0":125,"n1":136},{"b":"Opel","m":"Corsa","y":"2000–2006","e":"1.8 бензин, 125 л.с.","h0":125,"h1":135,"n0":165,"n1":180},{"b":"Opel","m":"Insignia","y":"2008–2017","e":"1.8 бензин, 140 л.с.","h0":140,"h1":154,"n0":175,"n1":190},{"b":"Opel","m":"Insignia","y":"2008–2017","e":"1.6 Turbo, 180 л.с.","h0":180,"h1":210,"n0":230,"n1":280},{"b":"Opel","m":"Insignia","y":"2008–2017","e":"2.0 Turbo, 220 л.с.","h0":220,"h1":265,"n0":350,"n1":420},{"b":"Opel","m":"Mokka","y":"2012–2016","e":"1.8 бензин, 140 л.с.","h0":140,"h1":153,"n0":178,"n1":195},{"b":"Opel","m":"Mokka","y":"2016–2019","e":"1.4 Turbo, 152 л.с.","h0":152,"h1":180,"n0":240,"n1":290},{"b":"Opel","m":"Vectra","y":"2002–2008","e":"1.9 CDTI, 120 л.с.","h0":120,"h1":160,"n0":280,"n1":370},{"b":"Opel","m":"Vectra","y":"2002–2008","e":"1.8 бензин, 122 л.с.","h0":122,"h1":132,"n0":165,"n1":184},{"b":"Opel","m":"Zafira","y":"2005–2011","e":"1.8 бензин, 140 л.с.","h0":140,"h1":154,"n0":175,"n1":192},{"b":"Opel","m":"Zafira","y":"2005–2011","e":"1.9 CDTI, 150 л.с.","h0":150,"h1":175,"n0":320,"n1":370},{"b":"Chevrolet","m":"Aveo","y":"2003–2011","e":"1.2 бензин, 72 л.с.","h0":72,"h1":81,"n0":104,"n1":121},{"b":"Chevrolet","m":"Aveo","y":"2003–2011","e":"1.4 бензин, 83 л.с.","h0":83,"h1":92,"n0":123,"n1":135},{"b":"Chevrolet","m":"Aveo","y":"2003–2011","e":"1.2 бензин, 84 л.с.","h0":84,"h1":93,"n0":114,"n1":125},{"b":"Chevrolet","m":"Aveo","y":"2003–2011","e":"1.5 бензин, 86 л.с.","h0":86,"h1":94,"n0":132,"n1":147},{"b":"Chevrolet","m":"Aveo","y":"2011–2016","e":"1.4 бензин, 101 л.с.","h0":101,"h1":111,"n0":131,"n1":144},{"b":"Chevrolet","m":"Aveo","y":"2003–2011","e":"1.6 бензин, 106 л.с.","h0":106,"h1":120,"n0":142,"n1":160},{"b":"Chevrolet","m":"Captiva","y":"2006–2015","e":"2.4 бензин, 136 л.с.","h0":136,"h1":150,"n0":220,"n1":238},{"b":"Chevrolet","m":"Captiva","y":"2006–2015","e":"2.0 VCDi, 150 л.с.","h0":150,"h1":186,"n0":320,"n1":378},{"b":"Chevrolet","m":"Captiva","y":"2006–2015","e":"3.2 V6, 230 л.с.","h0":230,"h1":248,"n0":297,"n1":320},{"b":"Chevrolet","m":"Cruze","y":"2010–2015","e":"1.6 бензин, 109 л.с.","h0":109,"h1":120,"n0":150,"n1":165},{"b":"Chevrolet","m":"Cruze","y":"2010–2015","e":"1.8 бензин, 141 л.с.","h0":141,"h1":154,"n0":176,"n1":191},{"b":"Chevrolet","m":"Lacetti","y":"2004–2013","e":"1.6 бензин, 109 л.с.","h0":109,"h1":120,"n0":150,"n1":173},{"b":"Chevrolet","m":"Malibu","y":"2013–2016","e":"1.6 Turbo, 180 л.с.","h0":180,"h1":203,"n0":235,"n1":291},{"b":"Chevrolet","m":"Orlando","y":"2011–2018","e":"1.8 бензин, 141 л.с.","h0":141,"h1":154,"n0":176,"n1":191},{"b":"Chevrolet","m":"Tahoe","y":"2000–2006","e":"4.8 V8, 278 л.с.","h0":278,"h1":314,"n0":393,"n1":433},{"b":"Daewoo","m":"Lacetti","y":"2004–2013","e":"1.4 бензин, 92 л.с.","h0":92,"h1":101,"n0":130,"n1":150},{"b":"Daewoo","m":"Lacetti","y":"2004–2013","e":"1.6 бензин, 110 л.с.","h0":110,"h1":121,"n0":150,"n1":173},{"b":"Daewoo","m":"Lacetti","y":"2004–2013","e":"1.8 бензин, 122 л.с.","h0":122,"h1":134,"n0":165,"n1":190},{"b":"Daewoo","m":"Matiz","y":"2000–2015","e":"0.8 бензин, 51 л.с.","h0":51,"h1":61,"n0":60,"n1":77},{"b":"Daewoo","m":"Matiz","y":"2000–2015","e":"1.1 бензин, 57 л.с.","h0":57,"h1":70,"n0":65,"n1":82},{"b":"Daewoo","m":"Matiz","y":"2000–2015","e":"1.0 бензин, 64 л.с.","h0":64,"h1":72,"n0":87,"n1":96},{"b":"Daewoo","m":"Nexia","y":"1994–2008","e":"1.5 бензин, 75 л.с.","h0":75,"h1":83,"n0":123,"n1":141},{"b":"Daewoo","m":"Nexia","y":"2008–2016","e":"1.5 бензин, 80 л.с.","h0":80,"h1":90,"n0":123,"n1":136},{"b":"Daewoo","m":"Nexia","y":"2008–2016","e":"1.5 бензин, 90 л.с.","h0":90,"h1":100,"n0":137,"n1":150},{"b":"Daewoo","m":"Nexia","y":"1994–2008","e":"1.8 бензин, 101 л.с.","h0":101,"h1":111,"n0":146,"n1":168},{"b":"Daewoo","m":"Nexia","y":"1994–2008","e":"1.6 бензин, 108 л.с.","h0":108,"h1":124,"n0":150,"n1":167},{"b":"Daewoo","m":"Nexia","y":"2008–2016","e":"1.6 бензин, 109 л.с.","h0":109,"h1":119,"n0":150,"n1":165},{"b":"Daewoo","m":"Sens","y":"2002–2009","e":"1.3 бензин, 70 л.с.","h0":70,"h1":77,"n0":108,"n1":124},{"b":"SsangYong","m":"Actyon","y":"2010–2013","e":"2.0 XDi дизель, 141 л.с.","h0":141,"h1":170,"n0":310,"n1":360},{"b":"SsangYong","m":"Actyon","y":"2005–2012","e":"2.0 xDi, 141 л.с.","h0":141,"h1":170,"n0":310,"n1":352},{"b":"SsangYong","m":"Actyon","y":"2012–...","e":"2.0 xDi, 149 л.с.","h0":149,"h1":180,"n0":360,"n1":420},{"b":"SsangYong","m":"Actyon","y":"2005–2012","e":"2.3 бензин, 150 л.с.","h0":150,"h1":164,"n0":220,"n1":240},{"b":"SsangYong","m":"Actyon","y":"2013–...","e":"2.0 XDi дизель, 175 л.с.","h0":175,"h1":200,"n0":360,"n1":400},{"b":"SsangYong","m":"Actyon","y":"2012–...","e":"2.0 xDi, 175 л.с.","h0":175,"h1":205,"n0":360,"n1":420},{"b":"SsangYong","m":"Actyon Sports","y":"2005–2011","e":"2.3 бензин, 150 л.с.","h0":150,"h1":164,"n0":220,"n1":240},{"b":"SsangYong","m":"Korando","y":"2013–2019","e":"2.0 бензин, 149 л.с.","h0":149,"h1":164,"n0":197,"n1":217},{"b":"SsangYong","m":"Kyron","y":"2005–2012","e":"2.0 XDi дизель, 141 л.с.","h0":141,"h1":170,"n0":310,"n1":360},{"b":"SsangYong","m":"Kyron","y":"2005–2012","e":"2.0 xDi, 141 л.с.","h0":141,"h1":170,"n0":318,"n1":360},{"b":"SsangYong","m":"Kyron","y":"2012–2016","e":"2.0 xDi, 149 л.с.","h0":149,"h1":185,"n0":360,"n1":420},{"b":"SsangYong","m":"Kyron","y":"2005–2012","e":"2.3 бензин, 150 л.с.","h0":150,"h1":165,"n0":270,"n1":290},{"b":"SsangYong","m":"Musso","y":"1995–2005","e":"2.3 бензин, 140 л.с.","h0":140,"h1":154,"n0":204,"n1":234},{"b":"SsangYong","m":"Rexton","y":"2001–2006","e":"2.3 бензин, 140 л.с.","h0":140,"h1":154,"n0":209,"n1":230},{"b":"SsangYong","m":"Rexton","y":"2001–2006","e":"2.3 бензин, 150 л.с.","h0":150,"h1":164,"n0":220,"n1":240},{"b":"SsangYong","m":"Rexton","y":"2012–...","e":"2.0 TD, 155 л.с.","h0":155,"h1":190,"n0":360,"n1":500},{"b":"SsangYong","m":"Rexton","y":"2006–2012","e":"2.7 XDi дизель, 163 л.с.","h0":163,"h1":185,"n0":345,"n1":420},{"b":"SsangYong","m":"Rexton","y":"2006–2012","e":"2.7 XDi, 165 л.с.","h0":165,"h1":195,"n0":340,"n1":410},{"b":"SsangYong","m":"Tager","y":"2008–...","e":"2.3 бензин, 140 л.с.","h0":140,"h1":154,"n0":204,"n1":220},{"b":"Lada","m":"Granta / Kalina / Priora","y":"2008–2018","e":"1.6 бензин, 98 л.с.","h0":98,"h1":107,"n0":145,"n1":155},{"b":"Lada","m":"Vesta","y":"2015–...","e":"1.6 бензин, 106 л.с.","h0":106,"h1":115,"n0":145,"n1":162},{"b":"Lada","m":"Vesta","y":"2015–...","e":"1.8 бензин, 122 л.с.","h0":122,"h1":135,"n0":170,"n1":192},{"b":"UAZ","m":"Patriot","y":"2012–2014","e":"2.7 бензин, 128 л.с.","h0":128,"h1":139,"n0":218,"n1":235},{"b":"UAZ","m":"Patriot","y":"2014–2016","e":"2.7 бензин, 135 л.с.","h0":135,"h1":147,"n0":217,"n1":228},{"b":"UAZ","m":"Patriot","y":"2016–...","e":"2.7 бензин, 150 л.с.","h0":150,"h1":165,"n0":235,"n1":248},{"b":"Lifan","m":"Breez","y":"2007–2014","e":"1.3 бензин, 89 л.с.","h0":89,"h1":97,"n0":115,"n1":132},{"b":"Lifan","m":"Breez","y":"2007–2014","e":"1.6 бензин, 106 л.с.","h0":106,"h1":116,"n0":137,"n1":157},{"b":"Lifan","m":"Breez","y":"2007–2014","e":"1.6 бензин, 115 л.с.","h0":115,"h1":126,"n0":149,"n1":171},{"b":"Lifan","m":"Myway","y":"2010–2016","e":"1.5 бензин, 109 л.с.","h0":109,"h1":119,"n0":145,"n1":166},{"b":"Lifan","m":"Smily","y":"2008–2014","e":"1.3 бензин, 89 л.с.","h0":89,"h1":98,"n0":110,"n1":135},{"b":"Lifan","m":"Solano","y":"2008–2017","e":"1.6 бензин, 106 л.с.","h0":106,"h1":116,"n0":137,"n1":160},{"b":"Lifan","m":"Solano","y":"2008–2017","e":"1.8 бензин, 125 л.с.","h0":125,"h1":137,"n0":160,"n1":186},{"b":"Lifan","m":"X50","y":"2015–...","e":"1.5 бензин, 103 л.с.","h0":103,"h1":113,"n0":133,"n1":152},{"b":"Lifan","m":"X60","y":"2012–2020","e":"1.8 бензин, 128 л.с.","h0":128,"h1":140,"n0":168,"n1":180},{"b":"Lifan","m":"X70","y":"2018–2020","e":"2.0 бензин, 136 л.с.","h0":136,"h1":151,"n0":178,"n1":203},{"b":"Great Wall","m":"Hover H5","y":"2010–2017","e":"2.4 бензин, 127 л.с.","h0":127,"h1":140,"n0":205,"n1":226},{"b":"Great Wall","m":"Hover H5","y":"2010–2017","e":"2.4 бензин, 136 л.с.","h0":136,"h1":150,"n0":205,"n1":226},{"b":"Geely","m":"Atlas","y":"2016–2022","e":"2.0, 139 л.с.","h0":139,"h1":160,"n0":191,"n1":215},{"b":"Geely","m":"Atlas Pro","y":"2021–","e":"1.5T, 177 л.с.","h0":177,"h1":205,"n0":255,"n1":310},{"b":"Geely","m":"Coolray","y":"2019–...","e":"1.5T, 147 л.с. (255 Нм)","h0":147,"h1":190,"n0":255,"n1":315},{"b":"Geely","m":"Coolray","y":"2019–...","e":"1.5T, 147 л.с. (270 Нм)","h0":147,"h1":181,"n0":270,"n1":290},{"b":"Geely","m":"EX5","y":"2026–","e":"1.5, 99 л.с.","h0":99,"h1":105,"n0":125,"n1":133},{"b":"Geely","m":"Emgrand 7","y":"2016–2020","e":"1.5 бензин, 103 л.с.","h0":103,"h1":112,"n0":140,"n1":154},{"b":"Geely","m":"Emgrand EC7","y":"2009–2016","e":"1.5 бензин, 98 л.с.","h0":98,"h1":107,"n0":126,"n1":144},{"b":"Geely","m":"Emgrand EC7","y":"2009–2016","e":"1.8 бензин, 126 л.с.","h0":126,"h1":138,"n0":168,"n1":193},{"b":"Geely","m":"Emgrand X7","y":"2010–2020","e":"1.5 бензин, 103 л.с.","h0":103,"h1":115,"n0":138,"n1":155},{"b":"Geely","m":"Emgrand X7","y":"2010–2020","e":"1.8 бензин, 129 л.с.","h0":129,"h1":145,"n0":170,"n1":190},{"b":"Geely","m":"Emgrand X7","y":"2013–2020","e":"1.8 бензин, 131 л.с.","h0":131,"h1":144,"n0":172,"n1":189},{"b":"Geely","m":"Emgrand X7","y":"2010–2020","e":"2.0 бензин, 139 л.с.","h0":139,"h1":155,"n0":191,"n1":210},{"b":"Geely","m":"Monjaro","y":"2021–","e":"2.0T, 238 л.с.","h0":238,"h1":270,"n0":350,"n1":410},{"b":"Geely","m":"Preface","y":"2022–","e":"2.0T, 200 л.с.","h0":200,"h1":250,"n0":325,"n1":400},{"b":"Haval","m":"Dargo","y":"2021–...","e":"2.0T, 192 л.с.","h0":192,"h1":250,"n0":320,"n1":420},{"b":"Haval","m":"F7 / F7x","y":"2026–","e":"1.5T, 150 л.с.","h0":150,"h1":190,"n0":270,"n1":310},{"b":"Haval","m":"F7 / F7x","y":"2018–...","e":"1.5T, 150 л.с. (245 Нм)","h0":150,"h1":180,"n0":245,"n1":295},{"b":"Haval","m":"F7 / F7x","y":"2018–...","e":"2.0T, 190 л.с.","h0":190,"h1":232,"n0":340,"n1":454},{"b":"Haval","m":"F7 / F7x","y":"2026–","e":"2.0, 200 л.с.","h0":200,"h1":295,"n0":380,"n1":510},{"b":"Haval","m":"F7 / F7x","y":"2026–","e":"2.0T, 231 л.с.","h0":231,"h1":295,"n0":380,"n1":510},{"b":"Haval","m":"H2","y":"2014–2021","e":"1.5T, 150 л.с.","h0":150,"h1":173,"n0":210,"n1":242},{"b":"Haval","m":"H6","y":"2011–2017","e":"1.5T, 143 л.с.","h0":143,"h1":175,"n0":210,"n1":260},{"b":"Haval","m":"H6","y":"2011–2017","e":"1.5T, 150 л.с.","h0":150,"h1":180,"n0":210,"n1":260},{"b":"Haval","m":"H6","y":"2017–...","e":"2.0T, 190 л.с.","h0":190,"h1":225,"n0":310,"n1":360},{"b":"Haval","m":"H6","y":"2017–...","e":"2.0T, 218 л.с.","h0":218,"h1":250,"n0":324,"n1":370},{"b":"Haval","m":"H9","y":"2017–","e":"2.0, 190 л.с.","h0":190,"h1":230,"n0":420,"n1":510},{"b":"Haval","m":"Jolion","y":"2020–","e":"1.5T, 143 л.с.","h0":143,"h1":185,"n0":210,"n1":270},{"b":"Haval","m":"Jolion","y":"2026–","e":"1.5D 4WD, 150 л.с.","h0":150,"h1":190,"n0":270,"n1":310},{"b":"Haval","m":"Poer","y":"2021–","e":"2.0D, 150 л.с.","h0":150,"h1":190,"n0":400,"n1":480},{"b":"Chery","m":"Arrizo 8","y":"2022–","e":"1.6, 186 л.с.","h0":186,"h1":220,"n0":275,"n1":325},{"b":"Chery","m":"Tiggo","y":"2005–2016","e":"1.6 бензин, 113 л.с.","h0":113,"h1":125,"n0":138,"n1":155},{"b":"Chery","m":"Tiggo 4","y":"2017–...","e":"1.5 бензин, 113 л.с.","h0":113,"h1":125,"n0":138,"n1":154},{"b":"Chery","m":"Tiggo 4","y":"2017–...","e":"2.0 бензин, 122 л.с.","h0":122,"h1":135,"n0":180,"n1":199},{"b":"Chery","m":"Tiggo 4 / 4 Pro","y":"2018–","e":"1.5T, 147 л.с.","h0":147,"h1":180,"n0":210,"n1":245},{"b":"Chery","m":"Tiggo 5","y":"2014–2016","e":"2.0 бензин, 139 л.с.","h0":139,"h1":153,"n0":182,"n1":200},{"b":"Chery","m":"Tiggo 7","y":"2016–2020","e":"2.0 бензин, 122 л.с.","h0":122,"h1":135,"n0":180,"n1":200},{"b":"Chery","m":"Tiggo 7 Pro / Pro Max","y":"2019–","e":"1.5T, 147 л.с.","h0":147,"h1":180,"n0":210,"n1":250},{"b":"Chery","m":"Tiggo 8 Pro","y":"2021–","e":"1.6T, 186 л.с.","h0":186,"h1":220,"n0":275,"n1":325},{"b":"Chery","m":"Tiggo 8 Pro Max","y":"2022–","e":"2.0T, 197 л.с.","h0":197,"h1":245,"n0":375,"n1":420},{"b":"Chery","m":"Tiggo 9","y":"2024–","e":"2.0T, 244 л.с.","h0":244,"h1":285,"n0":375,"n1":450},{"b":"Chery","m":"Tiggo FL","y":"2010–2014","e":"1.6 бензин, 126 л.с.","h0":126,"h1":135,"n0":160,"n1":180},{"b":"Changan","m":"Alsvin","y":"2019–...","e":"1.5 бензин, 107 л.с.","h0":107,"h1":120,"n0":145,"n1":165},{"b":"Changan","m":"CS35 Plus","y":"2022–","e":"1.4T, 150 л.с.","h0":150,"h1":175,"n0":255,"n1":295},{"b":"Changan","m":"CS55","y":"2017–","e":"1.5T, 143 л.с.","h0":143,"h1":165,"n0":210,"n1":255},{"b":"Changan","m":"CS55 Plus","y":"2017–...","e":"1.5T, 143 л.с.","h0":143,"h1":170,"n0":210,"n1":260},{"b":"Changan","m":"CS55 Plus","y":"2017–...","e":"1.5T, 181 л.с.","h0":181,"h1":200,"n0":280,"n1":310},{"b":"Changan","m":"CS75","y":"2014–2020","e":"1.8T, 150 л.с.","h0":150,"h1":180,"n0":220,"n1":260},{"b":"Changan","m":"CS75 Plus","y":"2021–","e":"1.5T, 167 л.с.","h0":167,"h1":195,"n0":265,"n1":300},{"b":"Changan","m":"CS75 Plus (новая)","y":"2026–","e":"2.0T 4WD, 235 л.с.","h0":235,"h1":265,"n0":390,"n1":440},{"b":"Changan","m":"Eado Plus","y":"2019–...","e":"1.4T, 155 л.с.","h0":155,"h1":185,"n0":255,"n1":300},{"b":"Changan","m":"UNI-S","y":"2026–","e":"1.5T 4WD, 147 л.с.","h0":147,"h1":181,"n0":280,"n1":280},{"b":"Changan","m":"UNI-S / CS55 Plus","y":"2021–","e":"1.5T, 181 л.с.","h0":181,"h1":221,"n0":280,"n1":330},{"b":"Changan","m":"UNI-T","y":"2023–","e":"1.5T, 181 л.с.","h0":181,"h1":221,"n0":300,"n1":360},{"b":"Changan","m":"UNI-V","y":"2021–","e":"1.5T, 181 л.с.","h0":181,"h1":221,"n0":300,"n1":360},{"b":"Changan","m":"UNI-Z","y":"2025–","e":"1.5T, 181 л.с.","h0":181,"h1":220,"n0":300,"n1":350},{"b":"Exeed","m":"LX","y":"2017–","e":"1.5T, 147 л.с.","h0":147,"h1":180,"n0":210,"n1":250},{"b":"Exeed","m":"LX","y":"2022–","e":"1.6T, 150 л.с.","h0":150,"h1":220,"n0":275,"n1":330},{"b":"Exeed","m":"RX","y":"2022–","e":"2.0T, 197 л.с.","h0":197,"h1":245,"n0":375,"n1":420},{"b":"Exeed","m":"RX","y":"2022–","e":"2.0T, 249 л.с.","h0":249,"h1":285,"n0":385,"n1":470},{"b":"Exeed","m":"TXL","y":"2020–","e":"1.6T, 186 л.с.","h0":186,"h1":220,"n0":275,"n1":330},{"b":"Exeed","m":"VX","y":"2020–","e":"2.0T, 249 л.с.","h0":249,"h1":285,"n0":385,"n1":470},{"b":"Omoda / Jaecoo","m":"C5","y":"2022–","e":"1.5T, 147 л.с.","h0":147,"h1":180,"n0":210,"n1":250},{"b":"Omoda / Jaecoo","m":"C5","y":"2023–","e":"1.6T, 150 л.с.","h0":150,"h1":220,"n0":275,"n1":335},{"b":"Omoda / Jaecoo","m":"C5 (новая)","y":"2026–","e":"1.5T, 147 л.с.","h0":147,"h1":180,"n0":210,"n1":250},{"b":"Omoda / Jaecoo","m":"C7","y":"2025–","e":"1.6T, 150 л.с.","h0":150,"h1":220,"n0":275,"n1":335},{"b":"Omoda / Jaecoo","m":"S5","y":"2023–","e":"1.5, 113 л.с.","h0":113,"h1":125,"n0":138,"n1":155},{"b":"Jetour","m":"Dashing","y":"2022–","e":"1.5T, 147 л.с.","h0":147,"h1":180,"n0":210,"n1":275},{"b":"Jetour","m":"Dashing","y":"2022–","e":"1.6T, 190 л.с.","h0":190,"h1":220,"n0":275,"n1":315},{"b":"Jetour","m":"T1","y":"2025–","e":"2.0T, 245 л.с.","h0":245,"h1":275,"n0":375,"n1":420},{"b":"Jetour","m":"T2","y":"2024–","e":"2.0T, 245 л.с.","h0":245,"h1":275,"n0":375,"n1":420},{"b":"Jetour","m":"X70 Plus","y":"2023–","e":"1.6T, 190 л.с.","h0":190,"h1":220,"n0":275,"n1":325},{"b":"Jetour","m":"X90 Plus","y":"2021–","e":"1.6T, 190 л.с.","h0":190,"h1":220,"n0":275,"n1":315},{"b":"Tank","m":"300","y":"2023–","e":"2.0T, 220 л.с.","h0":220,"h1":265,"n0":380,"n1":480},{"b":"Tank","m":"400","y":"2023–","e":"2.0T, 245 л.с.","h0":245,"h1":280,"n0":380,"n1":500},{"b":"Tank","m":"500","y":"2021–","e":"3.0T, 299 л.с.","h0":299,"h1":365,"n0":500,"n1":600},{"b":"Tank","m":"500","y":"2021–","e":"3.0, 354 л.с.","h0":354,"h1":365,"n0":500,"n1":600},{"b":"Tank","m":"500 Urban","y":"2023–","e":"2.0T, 245 л.с.","h0":245,"h1":280,"n0":380,"n1":500},{"b":"Tank","m":"700","y":"2024–","e":"3.0T, 354 л.с.","h0":354,"h1":400,"n0":560,"n1":620},{"b":"Tank","m":"700","y":"2024–","e":"3.0, 517 л.с.","h0":517,"h1":565,"n0":800,"n1":875},{"b":"Tenet","m":"T7","y":"2025–","e":"1.6T, 150 л.с.","h0":150,"h1":220,"n0":275,"n1":330}];
+  var bSel = document.getElementById('cBrand'), mSel = document.getElementById('cModel'),
+      eSel = document.getElementById('cEng'), res = document.getElementById('cResult'),
+      empty = document.getElementById('cEmpty');
+  var brands = [];
+  DATA.forEach(function(d){ if (brands.indexOf(d.b) < 0) brands.push(d.b); });
+  brands.forEach(function(b){
+    var o = document.createElement('option'); o.value = b; o.textContent = b; bSel.appendChild(o);
+  });
+  function fill(sel, arr, fmt){
+    sel.innerHTML = '<option value="">— выберите —</option>';
+    arr.forEach(function(x, i){
+      var o = document.createElement('option'); o.value = i; o.textContent = fmt(x); sel.appendChild(o);
+    });
+    sel.disabled = !arr.length;
+  }
+  var models = [], variants = [];
+  bSel.addEventListener('change', function(){
+    models = DATA.filter(function(d){ return d.b === bSel.value; });
+    var uniq = [];
+    models.forEach(function(d){ if (uniq.indexOf(d.m) < 0) uniq.push(d.m); });
+    fill(mSel, uniq, function(x){ return x; });
+    mSel.dataset.list = JSON.stringify(uniq);
+    eSel.disabled = true; res.style.display = 'none';
+  });
+  mSel.addEventListener('change', function(){
+    var uniq = JSON.parse(mSel.dataset.list || '[]');
+    var name = uniq[+mSel.value];
+    variants = models.filter(function(d){ return d.m === name; });
+    fill(eSel, variants, function(d){ return d.y + ' · ' + d.e; });
+    res.style.display = 'none';
+  });
+  eSel.addEventListener('change', function(){
+    var d = variants[+eSel.value];
+    if (!d) { res.style.display = 'none'; return; }
+    document.getElementById('rH0').textContent = d.h0;
+    document.getElementById('rH1').textContent = d.h1;
+    document.getElementById('rN0').textContent = d.n0;
+    document.getElementById('rN1').textContent = d.n1;
+    document.getElementById('rGH').textContent = (d.h1 - d.h0);
+    document.getElementById('rGN').textContent = (d.n1 - d.n0);
+    document.getElementById('rFeel').textContent = '+' + (d.h1 - d.h0) + ' л.с. и +' + (d.n1 - d.n0) + ' Нм — это чувствуешь руками: газ отзывчивее, машина увереннее тянет с низов, обгоны и горки даются легче, коробка переключается мягче и вовремя. Разница — с первого выезда.';
+    res.style.display = 'block';
+    empty.style.display = 'none';
+  });
+})();
+</script>
+
+<!-- ===== ЧТО ЗНАЧИТ ПРИРОСТ ===== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Простыми словами</div>
+      <h2>Что стоит за «+10 лошадей»</h2>
+      <p class="sub">Лошадиные силы — это не просто цифра в таблице. Вот что меняется в машине после прошивки и что ты почувствуешь за рулём:</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div class="num">1</div><h3>Педаль газа</h3><p>Машина реагирует на газ сразу — без задумок, провалов и «жмёшь и ждёшь». Отклик становится живым во всём диапазоне.</p></div>
+      <div class="step rv"><div class="num">2</div><h3>Крутящий момент</h3><p>Это тяга, которая толкает машину вперёд. Больше момента — увереннее обгоны, легче горки, груз, кондиционер и полный привод не съедают разгон.</p></div>
+      <div class="step rv"><div class="num">3</div><h3>Коробка передач</h3><p>АКПП подстраивается под мотор и начинает переключаться мягче, раньше и вовремя — даже если саму коробку не прошивать.</p></div>
+      <div class="step rv"><div class="num">4</div><h3>Расход топлива</h3><p>На трассе часто снижается: мотору хватает тяги, не нужно крутиться на высоких оборотах. В городе зависит от стиля езды.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== КАК ПРОХОДИТ РАБОТА ===== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Как проходит работа</div>
+      <h2>От звонка до результата — один день</h2>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div class="num">1</div><h3>Звонок</h3><p>Говорите марку, год, объём и задачу — называю цену сразу.</p></div>
+      <div class="step rv"><div class="num">2</div><h3>Замер «до»</h3><p>Диагностика и замер разгона на трассе — фиксируем, с чего стартуем.</p></div>
+      <div class="step rv"><div class="num">3</div><h3>Прошивка</h3><p>1–2 часа в вашем присутствии. Тёплый бокс, камера в ремонтной зоне.</p></div>
+      <div class="step rv"><div class="num">4</div><h3>Замер «после»</h3><p>Показываю результат при вас. Дальше — 21 день теста прошивки.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ФОТО ===== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Наша работа</div>
+      <h2>Софт, трасса, результат</h2>
+    </div>
+    <div class="photo-grid">
+      <div class="ph rv">
+        <div class="ph-fallback">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/><path d="M8 5l1.2-2h5.6L16 5"/></svg>
+          фото
+        </div>
+        <img src="img/box.jpg" alt="Тёплый бокс RACELIFE 26" onerror="this.style.display='none'">
+        <div class="cap">Тёплый бокс</div>
+      </div>
+      <div class="ph rv">
+        <div class="ph-fallback">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/><path d="M8 5l1.2-2h5.6L16 5"/></svg>
+          фото
+        </div>
+        <img src="img/work.jpg" alt="Замер на трассе: ноутбук с графиками" onerror="this.style.display='none'">
+        <div class="cap">Замер на трассе</div>
+      </div>
+      <div class="ph rv">
+        <div class="ph-fallback">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/><path d="M8 5l1.2-2h5.6L16 5"/></svg>
+          фото
+        </div>
+        <img src="img/result.jpg" alt="Замер разгона до и после" onerror="this.style.display='none'">
+        <div class="cap">Замер разгона</div>
+      </div>
+      <div class="ph rv">
+        <div class="ph-fallback">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/><path d="M8 5l1.2-2h5.6L16 5"/></svg>
+          фото
+        </div>
+        <img src="img/hero.jpg" alt="Клиентская машина после прошивки" onerror="this.style.display='none'">
+        <div class="cap">Машины клиентов</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ДОВЕРИЕ ===== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Почему нам доверяют</div>
+      <h2>Не обещания — условия работы</h2>
+    </div>
+    <div class="trust">
+      <div class="tr rv"><div class="big">21 <span>день</span></div><p>Теста прошивки. Если что-то не устроит — вернёмся в сток.</p></div>
+      <div class="tr rv"><div class="big">9 <span>лет</span></div><p>Опыта. Знаем, где мотору можно помочь, а где лучше не мешать.</p></div>
+      <div class="tr rv"><div class="big">5.0 <span>★</span></div><p>79 отзывов на Avito. Реальные клиенты, реальные машины.</p></div>
+      <div class="tr rv"><div class="big">1–2 <span>часа</span></div><p>Работа в вашем присутствии. Не забираем машину «на потом».</p></div>
+    </div>
+    <p class="brands-note rv">Заводскую прошивку сохраняем — вернуться в сток можно в любой момент. Настройки безопасные: бережём мотор и турбину.</p>
+  </div>
+</section>
+
+<!-- ===== ОТЗЫВЫ ===== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Отзывы</div>
+      <h2>Что говорят клиенты</h2>
+      <p class="sub">Настоящие отзывы клиентов с Авито — как есть, без правок. Все 79 отзывов открыты в моём профиле.</p>
+    </div>
+    <div class="rev-grid">
+      <div class="rev-card rv">
+        <div class="rev-top">
+          <div class="rev-av">К</div>
+          <div><b>KALAICHEVVIDEO</b><span>12 декабря</span></div>
+          <div class="rev-src">Авито</div>
+        </div>
+        <div class="rev-stars-static">★★★★★</div>
+        <div class="rev-meta">Сделка состоялась · Чип-тюнинг Kia Rio, Sportage, Seltos</div>
+        <p>Идеально , машина начала ехать бодрее</p>
+      </div>
+      <div class="rev-card rv">
+        <div class="rev-top">
+          <div class="rev-av">А</div>
+          <div><b>Aa aa</b><span>10 декабря</span></div>
+          <div class="rev-src">Авито</div>
+        </div>
+        <div class="rev-stars-static">★★★★★</div>
+        <div class="rev-meta">Сделка состоялась · Чип-тюнинг Stage 1,2, EGR, DPF, AdBlue</div>
+        <p>Работа выполнена на ура,педаль стала отзывчивее,мотор задышал наконец-то 5+</p>
+      </div>
+      <div class="rev-card rv">
+        <div class="rev-top">
+          <div class="rev-av">М</div>
+          <div><b>Михаил</b><span>8 декабря</span></div>
+          <div class="rev-src">Авито</div>
+        </div>
+        <div class="rev-stars-static">★★★★★</div>
+        <div class="rev-meta">Сделка состоялась · Чип-тюнинг Stage 1,2, Evro-2, AdBlue off</div>
+        <p>Адекватный и очень грамотный специалист своего дела! Все сделал быстро и главное качественно! Рекомендую!!! Спасибо 🤝</p>
+      </div>
+      <div class="rev-card rv">
+        <div class="rev-top">
+          <div class="rev-av">М</div>
+          <div><b>МИХАИЛ</b><span>3 ноября</span></div>
+          <div class="rev-src">Авито</div>
+        </div>
+        <div class="rev-stars-static">★★★★★</div>
+        <div class="rev-meta">Сделка состоялась · Чип-тюнинг, прошивка — Stage 1,2,EGR,DPF,AdBlue</div>
+        <p>Сделали чип тюнинг - машина поехала заметно бодрее,отклик на газ стал острее и понятней . Работой Константина доволен на все 100% все быстро аккуратно и по делу. Результат отличный , РЕКОМЕНДУЮ !!!</p>
+      </div>
+      <div class="rev-card rv">
+        <div class="rev-top">
+          <div class="rev-av">А</div>
+          <div><b>Artem</b><span>2 октября</span></div>
+          <div class="rev-src">Авито</div>
+        </div>
+        <div class="rev-stars-static">★★★★★</div>
+        <div class="rev-meta">Сделка состоялась · Чип-тюнинг, прошивка, Stage 1,2 Evro2, adblue,tbo</div>
+        <p>Результатом очень доволен! Чип-тюнинг делал ради устранения провалов и более ровной тяги. Задача выполнена: отклик на педаль газа стал линейным, пропали задержки при резком нажатии. На трассе стало удобнее обгонять за счёт лучшей тяги в среднем диапазоне оборотов.</p>
+      </div>
+      <div class="rev-card rv">
+        <div class="rev-top">
+          <div class="rev-av">В</div>
+          <div><b>Владимир</b><span>17 сентября</span></div>
+          <div class="rev-src">Авито</div>
+        </div>
+        <div class="rev-stars-static">★★★★★</div>
+        <div class="rev-meta">Сделка состоялась · Чип тюнинг Ессентуки Stage1,2 евро2,тбо</div>
+        <p>Всем рекомендую! Отключение Мочевины, отключение EGR, Stage 1. Пробег после чипа 5000 км полет отличный! Машина стала бодрее и экономичнее 👍🔥</p>
+      </div>
+      <div class="rev-card rv">
+        <div class="rev-top">
+          <div class="rev-av">А</div>
+          <div><b>Auto Parts_26</b><span>30 апреля</span></div>
+          <div class="rev-src">Авито</div>
+        </div>
+        <div class="rev-stars-static">★★★★★</div>
+        <div class="rev-meta">Сделка состоялась · Чип тюнинг Ессентуки Stage1,2 евро 2</div>
+        <p>Обратился с прошивкой Форд мустанг, установили прошивку stage 1. Константин все объяснил и рассказал, грамотный специалист, рекомендую 🤝</p>
+      </div>
+      <div class="rev-card rv">
+        <div class="rev-top">
+          <div class="rev-av">А</div>
+          <div><b>Александр</b><span>1 апреля</span></div>
+          <div class="rev-src">Авито</div>
+        </div>
+        <div class="rev-stars-static">★★★★★</div>
+        <div class="rev-meta">Сделка состоялась · Чип тюнинг Ессентуки Stage1,2 евро 2</div>
+        <p>Результат превзошел все ожидания,машина стала лучше себя вести,ну,а по поводу работы самого мотора это просто космос 🚀 реально ощутимо,просто летает по сравнению со стоком</p>
+      </div>
+    <div class="rev-form rv" id="revForm">
+      <h3 style="font-size:22px;margin:0 0 8px">Оставить отзыв</h3>
+      <p class="sub" style="margin:0 0 18px">Напишите пару слов о работе — отзыв появится здесь и поможет другим автовладельцам.</p>
+      <div class="rev-row">
+        <label>Имя<input id="rvName" placeholder="Как к вам обращаться"></label>
+        <label>Авто<input id="rvCar" placeholder="Например, Haval F7 1.5T"></label>
+      </div>
+      <label>Оценка</label>
+      <div class="rev-stars" id="rvStars">
+        <span data-v="1">★</span><span data-v="2">★</span><span data-v="3">★</span><span data-v="4">★</span><span data-v="5">★</span>
+        <em id="rvStarsVal">5 из 5</em>
+      </div>
+      <label>Отзыв</label>
+      <textarea id="rvText" rows="4" placeholder="Что делали, как результат, как понравилось..."></textarea>
+      <div style="margin-top:16px"><button class="btn btn-red" onclick="sendReview()">Отправить отзыв</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== МАРКИ ===== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Марки</div>
+      <h2>Работаем со всеми марками</h2>
+      <p class="sub">Китайские авто — наш профиль: работаем с прошивками Азия Форс.</p>
+    </div>
+    <div class="brands rv">
+      <div class="bchip main">✓ Haval</div>
+      <div class="bchip main">✓ Chery</div>
+      <div class="bchip main">✓ Geely</div>
+      <div class="bchip main">✓ Changan</div>
+      <div class="bchip main">✓ Exeed</div>
+      <div class="bchip main">✓ Omoda</div>
+      <div class="bchip main">✓ Jaecoo</div>
+      <div class="bchip main">✓ Jetour</div>
+      <div class="bchip main">✓ Tank</div>
+      <div class="bchip">Toyota</div>
+      <div class="bchip">Lexus</div>
+      <div class="bchip">Kia</div>
+      <div class="bchip">Hyundai</div>
+      <div class="bchip">Volkswagen</div>
+      <div class="bchip">Skoda</div>
+      <div class="bchip">Nissan</div>
+      <div class="bchip">Renault</div>
+      <div class="bchip">Ford</div>
+      <div class="bchip">Mitsubishi</div>
+      <div class="bchip">Mazda</div>
+      <div class="bchip">BMW</div>
+      <div class="bchip">Mercedes</div>
+      <div class="bchip">Audi</div>
+      <div class="bchip">Vortex</div>
+      <div class="bchip">Lada</div>
+      <div class="bchip">ГАЗель</div>
+    </div>
+    <p class="brands-note rv">Если марки нет в списке — позвоните. Делаем все марки, включая коммерческий транспорт.</p>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Вопросы</div>
+      <h2>Коротко о главном</h2>
+    </div>
+    <div class="faq">
+      <details class="rv"><summary>Сколько стоит?</summary><p>Зависит от мотора и задачи. Назову цену сразу по телефону — скажите марку, год и объём. Никаких «приезжайте, посмотрим на месте».</p></details>
+      <details class="rv"><summary>Сколько времени занимает?</summary><p>Обычно 1–2 часа. Работа идёт в вашем присутствии: замер до, прошивка, замер после.</p></details>
+      <details class="rv"><summary>А если прошивка не понравится?</summary><p>21 день теста. Если что-то не устроит — вернёмся в сток. Заводскую прошивку сохраняем, так что вернуться в сток можно в любой момент.</p></details>
+      <details class="rv"><summary>Машина подойдёт?</summary><p>Делаем все марки: бензин и дизель, легковые и коммерческие. Китайские авто — официальный представитель Азия Форс. Позвоните и скажите модель — отвечу сразу.</p></details>
+      <details class="rv"><summary>Откуда приезжают?</summary><p>Ессентуки, Боргустанское шоссе, 10А. Приезжают со всего Ставропольского края и соседних регионов — Пятигорск, Лермонтов, Кисловодск, Минеральные Воды, Георгиевск, Будённовск, Армавир, Невинномысск и не только. Откуда бы вы ни ехали — назову цену сразу по телефону.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section class="final">
+  <div class="wrap">
+    <div class="eyebrow rv">Запись</div>
+    <h2 class="rv">Позвоните — отвечу на всё<br>и назову цену <span class="red">сразу</span></h2>
+    <p class="sub rv">Марка, год, объём, задача — и у вас есть ответ. Без визитов «на разведку» и потерянных дней.</p>
+    <div class="cta-row rv">
+      <a class="btn btn-red" href="tel:+79620228962">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+        +7 962 022 89 62
+      </a>
+      <a class="btn btn-ghost" href="https://wa.me/79620228962" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== КОНТАКТЫ ===== -->
+<section>
+  <div class="wrap">
+    <div class="contacts">
+      <div class="ccard rv">
+        <div class="eyebrow">Контакты</div>
+        <h3 style="margin:14px 0 10px;font-size:26px">RACELIFE 26</h3>
+        <p style="color:var(--muted);margin-bottom:8px">Чип-тюнинг в Ессентуках. Официальный представитель Азия Форс.</p>
+        <a class="phone-big" href="tel:+79620228962">+7 962 022 89 62</a>
+        <div style="margin-top:22px">
+          <a class="btn btn-red" href="https://wa.me/79620228962" target="_blank" rel="noopener">Написать в WhatsApp</a>
+        </div>
+      </div>
+      <div class="ccard rv">
+        <div class="cline">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e30613" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><small>Адрес</small><a href="https://yandex.ru/maps/org/race_life_26/199546423900/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;border-bottom:1px dashed #e30613">Ессентуки, Боргустанское шоссе, 10А</a></div>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-red" href="yandexmaps://maps.yandex.ru/?oid=199546423900" data-navi data-fallback="https://yandex.ru/maps/org/race_life_26/199546423900/">Открыть карточку на карте</a><a class="btn btn-ghost" href="yandexnavi://build_route_on_map?lat_to=44.044720&lon_to=42.831775" data-navi data-fallback="https://yandex.ru/maps/?rtext=~44.044720,42.831775&rtt=auto">Сразу в навигатор</a></div>
+        <div class="cline">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e30613" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+          <div><small>Режим работы</small>Пн–Сб: 9:00–19:00 · Вс: выходной</div>
+        </div>
+        <div class="cline">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e30613" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg></div>
+          <div><small>Телефон и WhatsApp</small>+7 962 022 89 62</div>
+        </div>
+        <div class="cline">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e30613" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div>
+          <div><small>География</small>Ессентуки · Ставропольский край · Армавир · Будённовск — приезжают отовсюду</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <div>© 2026 RACELIFE 26 · Чип-тюнинг в Ессентуках</div>
+    <div>Официальный представитель Азия Форс</div>
+  </div>
+  <div class="msngr"><a class="m-pill" href="https://wa.me/79620228962" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.6-1.2.1-.2 0-.4 0-.5l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.2.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span class="lbl">WhatsApp</span></a><a class="m-pill" href="https://max.ru/u/f9LHodD0cOJUTX9kfbLyzeJgJF4vIstS38FstnAh-hDN11HmgS1UjpX8Kkw" data-m="max" target="_blank" rel="noopener" title="MAX" aria-label="MAX"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 19V5h3.1l4.9 8 4.9-8H20v14h-3v-8.2L12.6 19h-1.3L7 10.8V19z"/></svg><span class="lbl">MAX</span></a><a class="m-pill" href="https://t.me/+79620228962" data-m="tg" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.2 12.7l-4.9-1.5c-1-.3-1.1-1 .2-1.5l19.2-7.4c.9-.3 1.7.2 1.2 2z"/></svg><span class="lbl">Telegram</span></a><a class="m-pill" href="https://www.instagram.com/race_life26" data-m="ig" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg><span class="lbl">Instagram</span></a></div>
+</footer>
+
+<!-- mobile sticky CTA -->
+<div class="sticky-cta">
+  <a class="btn btn-red" href="tel:+79620228962">Позвонить</a>
+  <a class="btn btn-ghost" href="https://wa.me/79620228962" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<script>
+  // появление блоков при скролле
+  const io = new IntersectionObserver((es) => {
+    es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+
+<script>
+document.querySelectorAll('a[data-navi]').forEach(function(a){
+  a.addEventListener('click', function(){
+    var t = setTimeout(function(){ window.open(a.getAttribute('data-fallback'), '_blank'); }, 1600);
+    var h = function(){ clearTimeout(t); document.removeEventListener('visibilitychange', h); };
+    document.addEventListener('visibilitychange', h);
+  });
+});
+</script>
+<script>
+window.rvStars = 5;
+document.querySelectorAll('#rvStars span').forEach(function(sp){
+  sp.classList.toggle('on', +sp.dataset.v <= 5);
+  sp.addEventListener('click', function(){
+    window.rvStars = +sp.dataset.v;
+    document.querySelectorAll('#rvStars span').forEach(function(s2){ s2.classList.toggle('on', +s2.dataset.v <= window.rvStars); });
+    document.getElementById('rvStarsVal').textContent = window.rvStars + ' из 5';
+  });
+});
+window.sendReview = function(){
+  var name = (document.getElementById('rvName').value || '').trim() || 'Гость';
+  var car = (document.getElementById('rvCar').value || '').trim();
+  var text = (document.getElementById('rvText').value || '').trim();
+  if (!text) { alert('Напишите пару слов об отзыве'); return; }
+  var stars = ['\u2605','\u2605','\u2605','\u2605','\u2605'].slice(0, window.rvStars).join('');
+  var msg = '\u041E\u0442\u0437\u044B\u0432 \u0441 \u0441\u0430\u0439\u0442\u0430 RACELIFE 26:\n' + name + (car ? ' \u00b7 ' + car : '') + '\n\u041E\u0446\u0435\u043D\u043A\u0430: ' + stars + '\n\n' + text;
+  window.open('https://wa.me/79620228962?text=' + encodeURIComponent(msg), '_blank');
+};
+</script>
+</body>
+</html>
