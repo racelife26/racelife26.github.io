@@ -195,6 +195,19 @@
   @media(max-width:680px){.rev-grid{grid-template-columns:1fr}.rev-row{grid-template-columns:1fr}.rev-form{padding:20px}}
   .hook{font-size:clamp(17px,2.5vw,24px);font-weight:800;line-height:1.35;margin:0 0 18px;max-width:780px}
   .hook b{color:var(--red2)}
+  .tel-short{display:none}
+  .hero-geo{display:flex;align-items:center;gap:8px;font-size:13.5px;letter-spacing:.05em;color:var(--muted);font-weight:600;margin:0 0 12px}
+  .hero-geo svg{flex:0 0 auto}
+  @media(max-width:620px){
+    .hrow{gap:10px}
+    .brand{font-size:15px}
+    .brand>div{white-space:nowrap}
+    .mark-img{width:38px;height:38px;flex:0 0 38px}
+    .hbtns{flex:0 0 auto}
+    .hbtns .btn{padding:11px 15px;font-size:13px;gap:7px}
+    .hbtns .tel-num{display:none}
+    .hbtns .tel-short{display:inline}
+  }
 </style>
 </head>
 <body>
@@ -210,7 +223,7 @@
       <div class="msngr"><a class="m-pill" href="https://wa.me/79620228962" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.6-1.2.1-.2 0-.4 0-.5l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.2.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span class="lbl">WhatsApp</span></a><a class="m-pill" href="https://max.ru/u/f9LHodD0cOJUTX9kfbLyzeJgJF4vIstS38FstnAh-hDN11HmgS1UjpX8Kkw" data-m="max" target="_blank" rel="noopener" title="MAX" aria-label="MAX"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 19V5h3.1l4.9 8 4.9-8H20v14h-3v-8.2L12.6 19h-1.3L7 10.8V19z"/></svg><span class="lbl">MAX</span></a><a class="m-pill" href="https://t.me/+79620228962" data-m="tg" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.2 12.7l-4.9-1.5c-1-.3-1.1-1 .2-1.5l19.2-7.4c.9-.3 1.7.2 1.2 2z"/></svg><span class="lbl">Telegram</span></a><a class="m-pill" href="https://www.instagram.com/race_life26" data-m="ig" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg><span class="lbl">Instagram</span></a></div>
       <a class="btn btn-red" href="tel:+79620228962">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
-        +7 962 022 89 62
+        <span class="tel-num">+7 962 022 89 62</span><span class="tel-short">Позвонить</span>
       </a>
     </div>
   </div>
@@ -219,6 +232,7 @@
 <!-- ===== HERO ===== -->
 <section class="hero">
   <div class="wrap">
+    <div class="hero-geo rv"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#e30613" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> г. Ессентуки</div>
     <div class="hook rv">Машина тупит на обгоне и думает на педали?<br><b>Чип-тюнинг в Ессентуках вернёт ей характер — за один день.</b></div>
     <h1 class="rv">Машина должна ехать так,<br>как ты <span class="red">ожидаешь</span> от неё</h1>
     <p class="sub rv">Чип-тюнинг и прошивка ЭБУ в Ессентуках. Все марки — от китайских авто (официальный представитель Азия Форс) до Toyota и коммерческого транспорта. Работаем при вас: замер до, прошивка, замер после.</p>
@@ -830,5 +844,5 @@ window.sendReview = function(){
   window.open('https://wa.me/79620228962?text=' + encodeURIComponent(msg), '_blank');
 };
 </script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b5cce169553366',t:'MTc5NzUwOTE3MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b5cce169553366',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
